@@ -1,76 +1,113 @@
 # Saksham Bharat
 
-A voice- and video-first civic app for India. A citizen records a short video,
-or speaks (optionally adding photos), in any Indian language. Saksham then:
+**Show the problem in any Indian language. Saksham writes the complaint, files it with the right
+department and follows it up until it's fixed.**
 
-1. understands the issue,
-2. drafts a structured complaint for the citizen to review and edit,
-3. files it with the right department,
-4. tracks it and follows up automatically.
+A citizen records a short video, speaks, or adds photos. Saksham's AI identifies the issue,
+drafts a clear complaint for the citizen to review and edit, routes it to the responsible
+department, and tracks it to resolution, with automatic follow-ups and a short video to confirm
+the fix.
 
-The repo holds the React Native app and the Java backend (API, workers and AWS
-infrastructure). The app runs against realistic mock adapters, so every loading,
-empty, error and offline state can be exercised without a backend. See
-[`PLAN.md`](PLAN.md) for milestones.
+## Run it with one command
 
-## Repository layout
+You need Docker (Docker Desktop on macOS/Windows). Nothing else: no accounts, no API keys.
 
-This is a pnpm monorepo ([ADR 0010](docs/adr/0010-monorepo-with-shared-contracts.md)):
+```sh
+git clone https://github.com/Nikhilswe/saksham-bharat.git
+cd saksham-bharat
+docker compose up --build
+```
 
-| Path                 | What                                                                                                    |
-| -------------------- | ------------------------------------------------------------------------------------------------------- |
-| `apps/mobile`        | React Native app (iOS + Android)                                                                        |
-| `packages/contracts` | Wire contracts shared by app and backend (zod schemas, types, OpenAPI)                                  |
-| `backend/`           | Java 21 backend: API, workers, adapters and the AWS CDK app ([ADR 0024](docs/adr/0024-java-backend.md)) |
-| `docs/`              | ADRs, architecture, plans ([mobile](docs/plans/mobile.md))                                              |
+The first build takes a few minutes. Then open **http://localhost:3000**.
 
-## Quick start (mobile app)
+Sign in with **any Indian mobile number** (10 digits starting 6–9) and the code **`123456`**.
+Locally, AI, SMS and the government portal are simulated, so the whole flow works offline.
 
-Prerequisites: Node ≥ 24.3, pnpm 11, JDK 21, Android SDK, Xcode 26+, Ruby +
-Bundler. Details are in [`apps/mobile/docs/native.md`](apps/mobile/docs/native.md#toolchain).
+| Service        | URL                                                                  |
+| -------------- | -------------------------------------------------------------------- |
+| **Web app**    | **http://localhost:3000**                                            |
+| API            | http://localhost:8088 (contract at `/openapi.json`, docs at `/docs`) |
+| API metrics    | http://localhost:9098/metrics                                        |
+| Worker metrics | http://localhost:9099/metrics                                        |
+| Queue browser  | http://localhost:9325                                                |
+| Postgres       | `localhost:5433`, user and password `saksham`                        |
+
+Stop with `docker compose down` (add `-v` to delete the data too).
+
+## What it does
+
+| The citizen's problem                    | What Saksham does                                                               |
+| ---------------------------------------- | ------------------------------------------------------------------------------- |
+| Forms are English-only and form-first    | Speak or record in any Indian language; no typing                               |
+| Nobody knows which office owns the issue | Routes by city rules to the right department; AI only breaks ties               |
+| Text complaints get dismissed            | Video, photos and GPS attached as evidence                                      |
+| Silence after filing                     | A timeline, scheduled follow-ups, escalation when the deadline slips            |
+| Fear of data misuse                      | Consent per purpose, masked phone numbers, an audit trail, data stored in India |
+
+## How it works
+
+```
+ app (iOS · Android · web)
+   │  upload media straight to S3 (pre-signed, multipart)
+   ▼
+ API (Java, Javalin) ──► outbox ──► SQS ──► worker
+                                           │
+            ┌──────────────────────────────┴───────────────────────────────┐
+            │ 1. moderate every photo and video frame   (Amazon Rekognition) │
+            │ 2. speech → text, any Indian language      (Transcribe/Sarvam) │
+            │ 3. identify the issue in the images        (Rekognition labels)│
+            │ 4. draft from text only: transcript + sightings + place        │
+            │                                            (Amazon Bedrock)    │
+            │ 5. hallucination check, rules-first routing, file, follow up   │
+            └────────────────────────────────────────────────────────────────┘
+```
+
+- **Specialised models per input.** Images go to vision models and speech to speech models, and
+  the LLM only ever sees a short text document, so drafting costs about a paisa.
+- **Provider factory.** Every AI provider is chosen by configuration; speech providers run as an
+  ordered fallback chain.
+- **Measured quality.** Hallucination flags, confidence, rejected AI output, and the draft fields
+  citizens correct are tracked as metrics, alongside the API, pipeline and filing SLOs.
+- **Reliable by design.** Transactional outbox, idempotency keys on every write, optimistic
+  concurrency, `SKIP LOCKED` job claiming, an append-only audit log exported hash-chained to
+  write-once storage.
+
+## Tech
+
+| Path                 | What                                                                                                                 |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `apps/mobile`        | React Native app (iOS + Android): TanStack Query, react-hook-form + zod, i18n (English, Hindi; 23 languages planned) |
+| `apps/web`           | Web app (React + Vite), served by nginx on :3000 in Docker Compose                                                   |
+| `packages/contracts` | The API contract shared by app, web and backend: zod schemas → generated OpenAPI                                     |
+| `backend/`           | Java 21: Guice, Javalin on virtual threads, JDBI + Flyway on Postgres, Micrometer                                    |
+| `backend/infra`      | AWS CDK (Java): ECS Fargate, RDS/Aurora, S3, SQS, CloudFront, Cognito, alarms, dashboard; checked with cdk-nag       |
+
+Environments: **test** runs entirely in Docker Compose; **beta** and **prod** run in their own
+AWS accounts in Mumbai (ap-south-1), with disaster-recovery backups in Hyderabad.
+
+## Develop
+
+**Backend** (JDK 21; Docker for the integration tests):
+
+```sh
+cd backend
+./gradlew check              # unit tests and coverage gates
+./gradlew integrationTest    # Postgres, S3/SQS emulators and the end-to-end journey (Testcontainers)
+```
+
+**Mobile app** (Node ≥ 24.3, pnpm 11, JDK 21, Android SDK, Xcode 26+, Ruby + Bundler):
 
 ```sh
 pnpm install                 # from the repo root, installs every workspace
 cd apps/mobile
 pnpm env:setup               # creates .env.dev / .env.staging / .env.prod from .env.example
 bundle install && pnpm pods  # iOS only
-
 pnpm start                   # Metro
 pnpm android                 # dev flavor on emulator/device
 pnpm ios                     # dev flavor on simulator
 ```
 
-## Quick start (backend)
-
-The whole backend runs locally in Docker, with no AWS account and no paid
-services: Postgres, an S3 emulator, an SQS emulator, the API and the worker.
-AI, the government portal and SMS are mocked; the OTP is always `123456`.
-
-```sh
-pnpm stack:up        # build and start; rebuilds on code changes (Ctrl-C to stop)
-pnpm stack:start     # the same, in the background, waiting until healthy
-pnpm stack:logs      # follow logs
-pnpm stack:down      # stop (pnpm stack:reset also deletes the data)
-```
-
-| Service        | URL                                                                      |
-| -------------- | ------------------------------------------------------------------------ |
-| API            | http://localhost:8088 (contract at `/openapi.json`, explorer at `/docs`) |
-| API metrics    | http://localhost:9098/metrics                                            |
-| Worker metrics | http://localhost:9099/metrics                                            |
-| Queue browser  | http://localhost:9325                                                    |
-| Postgres       | `localhost:5433`, user and password `saksham`                            |
-
-Developing the backend itself needs only JDK 21 (and Docker for the integration
-tests):
-
-```sh
-cd backend
-./gradlew check              # unit tests and coverage gates
-./gradlew integrationTest    # Postgres and the end-to-end journey in Testcontainers
-```
-
-Deploying to the beta and prod AWS accounts is in the [runbook](docs/runbook.md).
+**Web app:** `cd apps/web && pnpm dev` (proxies the API at http://localhost:8088).
 
 ## Scripts (run in `apps/mobile`)
 
@@ -91,14 +128,10 @@ There are three flavors: `dev`, `staging` and `prod`. They install side by side
 react-native-config. The build **fails** if that file is missing. Keys are
 documented in [`apps/mobile/.env.example`](apps/mobile/.env.example).
 
-## Docs
+## More
 
-- [Plans](PLAN.md) · [Architecture](docs/architecture.md) and the [ADRs](docs/adr/)
-- [Runbook](docs/runbook.md): deploying, migrations, alarms
-- [Native layer](apps/mobile/docs/native.md)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
-
-- [Design system](apps/mobile/docs/design-system.md)
+- [Mobile design system](apps/mobile/docs/design-system.md) · [Native layer](apps/mobile/docs/native.md)
 
 ## Troubleshooting
 
