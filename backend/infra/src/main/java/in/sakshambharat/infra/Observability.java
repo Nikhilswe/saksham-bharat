@@ -55,7 +55,7 @@ public final class Observability extends Construct {
                         MetricOptions.builder().statistic("p95").period(Duration.minutes(5)).build()),
                 a.apiP95Seconds(), 3);
         var errors = new MathExpression(software.amazon.awscdk.services.cloudwatch.MathExpressionProps.builder()
-                .expression("100 * errors / MAX([requests, 1])")
+                .expression("100 * FILL(errors, 0) / requests")
                 .usingMetrics(Map.of(
                         "errors", alb.getMetrics().httpCodeTarget(
                                 software.amazon.awscdk.services.elasticloadbalancingv2.HttpCodeTarget.TARGET_5XX_COUNT,

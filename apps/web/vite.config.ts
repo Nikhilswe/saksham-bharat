@@ -1,20 +1,31 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 
-/** Local development shares an origin through Vite's proxy; production uses CloudFront /api. */
-export default defineConfig({
-  plugins: [react()],
-  server: {
-    port: 5173,
-    proxy: {
-      '/v1': {
-        target: process.env.SAKSHAM_API_URL ?? 'http://localhost:8088',
-        changeOrigin: true,
-      },
-      '/health': {
-        target: process.env.SAKSHAM_API_URL ?? 'http://localhost:8088',
-        changeOrigin: true,
+/** Keep API requests same-origin in development, matching the planned CloudFront routing. */
+export default defineConfig(({ mode }) => {
+  const target =
+    loadEnv(mode, process.cwd(), 'SAKSHAM_').SAKSHAM_API_URL?.trim() ||
+    'http://127.0.0.1:8088';
+  return {
+    plugins: [react()],
+    server: {
+      port: 5188,
+      strictPort: true,
+      proxy: {
+        '/local-media/': {
+          target: 'http://127.0.0.1:8333',
+          rewrite: path => path.slice('/local-media'.length),
+          headers: { host: 's3:8333' },
+        },
+        '/v1': {
+          target,
+          changeOrigin: true,
+        },
+        '/health': {
+          target,
+          changeOrigin: true,
+        },
       },
     },
-  },
+  };
 });

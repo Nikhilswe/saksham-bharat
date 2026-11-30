@@ -4,6 +4,8 @@ import type { ComplaintSummary } from '@saksham/contracts';
 
 import { ApiError } from './api/client';
 import { SakshamApi } from './api/saksham';
+import { ReportDetail } from './ReportDetail';
+import { NewReport } from './NewReport';
 
 type SignInStep = 'phone' | 'code';
 
@@ -26,19 +28,24 @@ export function App() {
   const [reports, setReports] = useState<ComplaintSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string>();
+  const [selected, setSelected] = useState<string>();
+  const [creating, setCreating] = useState(false);
 
   const load = async () => {
     setLoading(true);
     setError(undefined);
     try {
       await api.profile();
+      setSignedIn(true);
       const page = await api.complaints();
       setReports(page.items);
-      setSignedIn(true);
     } catch (cause) {
-      setSignedIn(false);
-      if (!(cause instanceof ApiError && cause.status === 401))
+      if (cause instanceof ApiError && cause.status === 401) {
+        setSignedIn(false);
+        setReports([]);
+      } else {
         setError(messageFor(cause));
+      }
     } finally {
       setLoading(false);
     }
@@ -54,7 +61,37 @@ export function App() {
         <p className="muted">Loading Saksham…</p>
       </main>
     );
+  if (!signedIn && error)
+    return (
+      <main className="shell">
+        <p role="alert">{error}</p>
+        <button onClick={() => void load()}>Try again</button>
+      </main>
+    );
   if (!signedIn) return <SignIn api={api} onComplete={() => void load()} />;
+  if (creating)
+    return (
+      <NewReport
+        api={api}
+        onBack={() => setCreating(false)}
+        onCreated={id => {
+          setCreating(false);
+          setSelected(id);
+        }}
+      />
+    );
+  if (selected)
+    return (
+      <ReportDetail
+        key={selected}
+        api={api}
+        id={selected}
+        onBack={() => {
+          setSelected(undefined);
+          void load();
+        }}
+      />
+    );
 
   return (
     <main className="shell">
@@ -66,6 +103,8 @@ export function App() {
           className="text-button"
           onClick={() => {
             api.signOut();
+            setReports([]);
+            setError(undefined);
             setSignedIn(false);
           }}
         >
@@ -75,11 +114,11 @@ export function App() {
       <section className="hero">
         <p className="eyebrow">Citizen dashboard</p>
         <h1>Track every issue you report</h1>
-        <p>
-          Use the mobile app to capture a video or voice report. Saksham keeps the status
-          and department response here.
-        </p>
+        <p>Report an issue with a photo, or track reports you’ve already submitted.</p>
       </section>
+      <button className="primary" onClick={() => setCreating(true)}>
+        Report an issue
+      </button>
       <section aria-labelledby="reports-heading">
         <div className="section-heading">
           <div>
@@ -106,7 +145,12 @@ export function App() {
         ) : (
           <div className="reports">
             {reports.map(report => (
-              <ReportCard key={report.id} report={report} />
+              <div key={report.id}>
+                <ReportCard report={report} />
+                <button className="text-button" onClick={() => setSelected(report.id)}>
+                  Open {report.publicRef}
+                </button>
+              </div>
             ))}
           </div>
         )}

@@ -12,9 +12,13 @@ pnpm stack:start
 pnpm --filter @saksham/web dev
 ```
 
-Open `http://localhost:5173`. The Vite proxy forwards `/v1` to the API, avoiding a separate
+Open `http://localhost:5188`. The Vite proxy forwards `/v1` to the API, avoiding a separate
 development-only CORS policy. In the local backend, enter any valid Indian mobile number and OTP
 `123456`.
+
+Select **Report an issue**, grant the required consent, and choose a photo. Allow browser
+location access when prompted. Once the worker prepares the draft, refresh the report to
+review, edit, and submit it. The local stack uses mock AI and filing providers.
 
 ## Deployment
 

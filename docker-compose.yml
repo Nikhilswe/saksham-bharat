@@ -3,6 +3,7 @@
 #   Postgres · SeaweedFS (S3 API) · ElasticMQ (SQS API) · API · worker
 # Mock AI, mock portal, local OTP (code 123456) and log-only notifications.
 #
+#   Web app       http://localhost:3000        (sign in with any mobile number, code 123456)
 #   API           http://localhost:8088        (contract at /openapi.json, explorer at /docs)
 #   API metrics   http://localhost:9098/metrics
 #   Worker metrics http://localhost:9099/metrics
@@ -93,6 +94,14 @@ services:
       timeout: 3s
       start_period: 40s
       retries: 5
+
+  # The web app: open http://localhost:3000
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    ports: ['3000:3000']
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
 
 volumes:
   postgres:

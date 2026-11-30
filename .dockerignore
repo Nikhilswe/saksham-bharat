@@ -1,7 +1,7 @@
 # Image builds (Docker Compose and CDK) need only backend/ and the generated API contract.
 # Exclusions are listed explicitly, with no "!" re-includes, so Docker and CDK read them the
 # same way and can skip whole directories (apps/ and node_modules/ are gigabytes).
-apps
+apps/mobile
 node_modules
 **/node_modules
 .git
@@ -11,7 +11,7 @@ node_modules
 .husky
 docs
 *.md
-packages/*/src
+apps/web/dist
 packages/*/scripts
 packages/*/test
 packages/*/coverage
