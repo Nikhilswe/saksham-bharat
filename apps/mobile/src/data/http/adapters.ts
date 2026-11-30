@@ -41,7 +41,13 @@ export class HttpAuthService implements AuthService {
   constructor(
     private readonly http: HttpClient,
     private readonly store: KeyValueStore,
+    /** Beta preview only: the shared sign-in code, shown on the code screen (no SMS is sent). */
+    private readonly betaCode?: string,
   ) {}
+
+  devCode(): string | undefined {
+    return this.betaCode || undefined;
+  }
 
   requestOtp(phone: string, ctx: WriteContext) {
     return this.http.request('/v1/auth/otp', {
@@ -187,7 +193,9 @@ export class HttpConsentService implements ConsentService {
     return (await this.http.request('/v1/consent/notices', { schema: ConsentNoticeList, auth: false })).notices;
   }
 
+  /** Signed out, there are no records yet (the gate asks before sign-in, as with the mock). */
   async getRecords() {
+    if (!this.http.tokens()) return [];
     return (await this.http.request('/v1/me/consents', { schema: ConsentState })).records;
   }
 

@@ -41,7 +41,9 @@ export class HttpClient {
   private refreshing: Promise<AuthTokens | null> | null = null;
 
   constructor(private readonly config: HttpConfig) {
-    this.fetchImpl = config.fetch ?? fetch;
+    // A wrapper, not the bare function: browsers throw "Illegal invocation" when `fetch` is called
+    // as a method of another object.
+    this.fetchImpl = config.fetch ?? ((input, init) => fetch(input, init));
   }
 
   // ---- tokens ------------------------------------------------------------------------------

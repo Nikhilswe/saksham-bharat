@@ -6,6 +6,8 @@ import type { AppConfig } from './di/container';
 export const appConfig: AppConfig = {
   appEnv: Config.APP_ENV,
   dataSource: Config.DATA_SOURCE,
+  apiBaseUrl: Config.API_BASE_URL,
+  betaOtpCode: Config.BETA_OTP_CODE,
   mockProfile: Config.MOCK_PROFILE,
   logLevel: Config.LOG_LEVEL,
 };

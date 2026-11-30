@@ -30,8 +30,8 @@
     "changeNumber": "Change number",
     "wrong": "That code doesn't match. Check the SMS and try again.",
     "expired": "This code has expired. Ask for a new one.",
-    "devTitle": "Development code: {{code}}",
-    "devMessage": "Mock sign-in. A real SMS is sent in production."
+    "devTitle": "Beta preview: use code {{code}}",
+    "devMessage": "No SMS is sent in this preview. Sign-in by SMS arrives with the public launch."
   },
   "consent": {
     "title": "Your privacy, your choice",

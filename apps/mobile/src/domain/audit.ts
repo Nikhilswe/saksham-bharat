@@ -39,7 +39,7 @@ export interface FieldChange {
 }
 
 export interface AuditContext {
-  platform: 'ios' | 'android';
+  platform: 'ios' | 'android' | 'web';
   appVersion: string;
   /** Screen the action came from, e.g. `DraftReview`. */
   screen?: string;

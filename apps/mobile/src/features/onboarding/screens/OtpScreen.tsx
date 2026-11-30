@@ -57,8 +57,8 @@ export function OtpScreen({ onBack }: OtpScreenProps) {
         : verify.isError
           ? t(errorMessageKey(verify.error))
           : null;
-  // Only the mock adapter implements devCode (no SMS is sent there), so the code shows in any
-  // mock build, Release included, and never with a real backend.
+  // A code is provided only when no SMS is sent: the mock, or a beta preview with a shared code.
+  // Production builds never set one.
   const devCode = challenge ? auth.devCode?.(challenge.session) : undefined;
 
   return (

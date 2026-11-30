@@ -20,6 +20,8 @@ import java.util.Map;
  */
 public final class LocalAuthProvider implements AuthProvider, TokenVerifier {
     private static final Duration SESSION_TTL = Duration.ofMinutes(5);
+    /** In allowedPhones: every number may sign in (a beta preview for stakeholders; never prod). */
+    static final String ANY_NUMBER = "*";
 
     private final AppConfig.Auth.Local config;
     private final Duration resendAfter;
@@ -37,7 +39,8 @@ public final class LocalAuthProvider implements AuthProvider, TokenVerifier {
 
     @Override
     public Challenge startSignIn(PhoneNumber phone) {
-        if (!config.allowedPhones().isEmpty() && !config.allowedPhones().contains(phone.e164())) {
+        if (!config.allowedPhones().isEmpty() && !config.allowedPhones().contains(ANY_NUMBER)
+                && !config.allowedPhones().contains(phone.e164())) {
             throw DomainException.of(in.sakshambharat.domain.error.ErrorCode.FORBIDDEN,
                     "This number isn't on the beta tester list yet");
         }

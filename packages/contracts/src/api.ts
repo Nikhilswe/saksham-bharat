@@ -31,7 +31,7 @@ export const DepartmentList = z.object({ items: z.array(Department) });
 /** App audit events sent by the app's AuditSink queue (ADR 0021). */
 /** Where an app action happened. */
 export const ClientContext = z.object({
-  platform: z.enum(['ios', 'android']),
+  platform: z.enum(['ios', 'android', 'web']),
   appVersion: z.string().min(1).max(40),
   screen: z.string().min(1).max(80).optional(),
 });

@@ -142,6 +142,18 @@ class AdaptersUnitTest {
     }
 
     @Test
+    void aBetaPreviewCanLetEveryNumberSignInWithTheSharedCode() {
+        var config = in.sakshambharat.platform.config.ConfigLoader.load(
+                in.sakshambharat.platform.config.Environment.TEST, com.typesafe.config.ConfigFactory.parseMap(java.util.Map.of(
+                        "saksham.auth.provider", "testers", "saksham.auth.local.otpCode", "123456",
+                        "saksham.auth.local.allowedPhones", "*")));
+        var auth = new in.sakshambharat.adapters.auth.LocalAuthProvider(config.auth(), java.time.Clock.systemUTC());
+        var anyone = in.sakshambharat.domain.shared.PhoneNumber.parse("9876543210");
+        var challenge = auth.startSignIn(anyone);
+        assertThat(auth.completeSignIn(anyone, challenge.session(), "123456").tokens().accessToken()).isNotBlank();
+    }
+
+    @Test
     void mockPortalAdvancesOverTime() {
         var clock = new MutableClock(NOW);
         var portal = new MockPortal(clock, Duration.ofSeconds(5), Duration.ofSeconds(20));

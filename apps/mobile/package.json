@@ -23,7 +23,9 @@
     "format:check": "prettier --check . --ignore-path ../../.prettierignore",
     "test": "jest",
     "test:coverage": "jest --coverage",
-    "validate": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:coverage"
+    "validate": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:coverage",
+    "web": "webpack serve --config web/webpack.config.js",
+    "web:build": "webpack --config web/webpack.config.js --mode production && mkdir -p web/dist/fonts && cp assets/fonts/*.ttf web/dist/fonts/"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.7",
@@ -42,6 +44,7 @@
     "@tanstack/react-query-persist-client": "5.108.1",
     "i18next": "27.2.2",
     "react": "19.3.0",
+    "react-dom": "19.3.0",
     "react-hook-form": "7.92.0",
     "react-i18next": "18.0.3",
     "react-native": "0.88.1",
@@ -63,6 +66,7 @@
     "react-native-svg": "15.16.1",
     "react-native-video": "6.19.3",
     "react-native-vision-camera": "5.2.4",
+    "react-native-web": "0.21.4",
     "react-native-worklets": "0.14.0",
     "uuid": "14.0.3",
     "zod": "4.6.7",
@@ -84,6 +88,7 @@
     "@testing-library/react-native": "14.1.0",
     "@types/jest": "^29.5.13",
     "@types/react": "^19.2.0",
+    "babel-loader": "10.1.1",
     "babel-plugin-module-resolver": "5.0.3",
     "eslint": "9.39.5",
     "eslint-config-prettier": "10.1.8",
@@ -96,10 +101,14 @@
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-native": "5.0.0",
     "globals": "17.14.0",
+    "html-webpack-plugin": "5.6.8",
     "jest": "^29.6.3",
     "prettier": "3.10.1",
     "test-renderer": "^1.0.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "8.73.0"
+    "typescript-eslint": "8.73.0",
+    "webpack": "5.113.0",
+    "webpack-cli": "7.3.1",
+    "webpack-dev-server": "6.1.0"
   }
 }
