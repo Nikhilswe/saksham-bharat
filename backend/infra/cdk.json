@@ -1,0 +1,7 @@
+{
+  "app": "cd .. && ./gradlew --quiet :infra:run",
+  "context": {
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/aws-iam:minimizePolicies": true
+  }
+}

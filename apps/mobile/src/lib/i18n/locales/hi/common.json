@@ -1,0 +1,87 @@
+{
+  "appName": "सक्षम",
+  "actions": {
+    "continue": "आगे बढ़ें",
+    "back": "वापस",
+    "cancel": "रद्द करें",
+    "close": "बंद करें",
+    "save": "सहेजें",
+    "saveChanges": "बदलाव सहेजें",
+    "retry": "फिर से कोशिश करें",
+    "done": "हो गया",
+    "edit": "बदलें",
+    "remove": "हटाएँ",
+    "seeAll": "सभी देखें",
+    "notNow": "अभी नहीं",
+    "allow": "अनुमति दें",
+    "openSettings": "सेटिंग्स खोलें",
+    "discard": "छोड़ दें",
+    "keepEditing": "बदलाव जारी रखें",
+    "confirm": "पुष्टि करें"
+  },
+  "states": {
+    "loading": "लोड हो रहा है",
+    "offlineTitle": "आप ऑफ़लाइन हैं",
+    "offlineMessage": "इस फ़ोन पर सहेजी जानकारी दिख रही है। ऑनलाइन होते ही बदलाव भेज दिए जाएँगे।",
+    "comingSoon": "जल्द आ रहा है"
+  },
+  "time": {
+    "justNow": "अभी-अभी",
+    "minutesAgo_one": "{{count}} मिनट पहले",
+    "minutesAgo_other": "{{count}} मिनट पहले",
+    "hoursAgo_one": "{{count}} घंटा पहले",
+    "hoursAgo_other": "{{count}} घंटे पहले",
+    "daysAgo_one": "{{count}} दिन पहले",
+    "daysAgo_other": "{{count}} दिन पहले"
+  },
+  "status": {
+    "DRAFTING": "मसौदा बन रहा है",
+    "DRAFT_READY": "मसौदा तैयार",
+    "SUBMITTED": "प्राप्त हुई",
+    "FILED": "पोर्टल पर दर्ज",
+    "ASSIGNED": "सौंपी गई",
+    "RESOLVED_PENDING_CONFIRMATION": "हल हुई, पुष्टि करें",
+    "CLOSED": "बंद",
+    "FAILED_FILING": "दर्ज होने में देरी",
+    "ESCALATED": "आगे बढ़ाई गई",
+    "REJECTED": "अस्वीकृत"
+  },
+  "category": {
+    "streetlight": "स्ट्रीटलाइट",
+    "water_supply": "पानी की आपूर्ति",
+    "sewage_drainage": "सीवर और नाली",
+    "garbage": "कचरा",
+    "roads": "सड़क और गड्ढे",
+    "parks_trees": "पार्क और पेड़",
+    "electricity": "बिजली",
+    "public_toilets": "सार्वजनिक शौचालय",
+    "stray_animals": "आवारा पशु",
+    "encroachment": "अतिक्रमण",
+    "noise": "शोर",
+    "other": "अन्य"
+  },
+  "priority": {
+    "low": "कम",
+    "medium": "मध्यम",
+    "high": "ज़्यादा",
+    "urgent": "तुरंत"
+  },
+  "sla": {
+    "onTrack_one": "{{count}} दिन में पूरा होना है",
+    "onTrack_other": "{{count}} दिन में पूरा होना है",
+    "dueSoon_one": "{{count}} दिन में पूरा होना है",
+    "dueSoon_other": "{{count}} दिन में पूरा होना है",
+    "overdue_one": "{{count}} दिन की देरी",
+    "overdue_other": "{{count}} दिन की देरी"
+  },
+  "nav": {
+    "home": "होम",
+    "reports": "शिकायतें",
+    "schemes": "योजनाएँ",
+    "profile": "प्रोफ़ाइल"
+  },
+  "a11y": {
+    "step": "चरण {{current}}, कुल {{total}}",
+    "progress": "प्रगति"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "title": "Profile",
+  "account": {
+    "title": "Account",
+    "phone": "Mobile number",
+    "ward": "Your ward",
+    "signOut": "Sign out",
+    "signOutTitle": "Sign out of Saksham?",
+    "signOutMessage": "Your reports stay safe. Sign in again with your number to see them."
+  },
+  "appearance": {
+    "title": "Appearance",
+    "label": "Theme",
+    "system": "Match phone",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "title": "Language",
+    "label": "App language"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "consent": "Consent and permissions",
+    "consentSummary": "{{optional}} of {{total}} optional choices on",
+    "consentStale": "Please review the updated notice"
+  },
+  "data": {
+    "title": "Your data",
+    "subtitle": "Your rights under the Digital Personal Data Protection Act, 2023",
+    "export": "Download my data",
+    "exportHint": "We'll prepare a copy of your reports and send you a link",
+    "delete": "Delete my account",
+    "deleteHint": "Deletes your account and reports after open complaints are closed",
+    "requested": "Requested on {{date}}",
+    "completed": "Completed on {{date}}",
+    "exportTitle": "Request a copy of your data?",
+    "exportMessage": "We'll prepare your reports, consent history and profile, and send a link by SMS within 7 days.",
+    "exportDone": "Request received. We'll send a link by SMS within 7 days.",
+    "deleteTitle": "Delete your account?",
+    "deleteMessage": "Your account and personal data will be deleted within 30 days. Complaints already filed with departments keep their reference, without your name or number. This can't be undone.",
+    "deleteConfirm": "Delete account",
+    "deleteDone": "Deletion requested. We'll confirm by SMS when it's done."
+  },
+  "consentSettings": {
+    "title": "Consent",
+    "subtitle": "Change what Saksham may do with your information. Changes apply from now on.",
+    "save": "Save choices",
+    "saved": "Your choices are saved.",
+    "withdrawTitle": "Stop reporting for now?",
+    "withdrawMessage": "Saksham can't file complaints without the required items. You'll be asked again before your next report.",
+    "withdrawConfirm": "Withdraw consent",
+    "permissionsTitle": "Phone permissions",
+    "permissionsMessage": "Camera, microphone and location are managed in your phone's Settings."
+  },
+  "dev": {
+    "title": "Developer tools",
+    "subtitle": "Only in development builds",
+    "offline": "Simulate offline",
+    "offlineHint": "Every mock call fails with OFFLINE",
+    "failures": "Inject random failures",
+    "failuresHint": "About one call in three fails",
+    "gallery": "Component gallery",
+    "galleryHint": "Every design-system primitive in both themes",
+    "profile": "Mock profile: {{profile}}"
+  },
+  "version": "Saksham {{version}}"
+}

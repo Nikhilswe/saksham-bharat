@@ -1,0 +1,60 @@
+{
+  "title": "Plans",
+  "subtitle": "More reports each month, for you, your society or your business.",
+  "loading": "Loading plans",
+  "usage": {
+    "title": "This month",
+    "count": "{{used}} of {{limit}} reports used",
+    "left_one": "{{count}} report left",
+    "left_other": "{{count}} reports left",
+    "none": "No reports left this month",
+    "label": "Reports used this month"
+  },
+  "current": {
+    "label": "Current plan",
+    "validUntil": "Active until {{date}}",
+    "free": "Free, no expiry"
+  },
+  "plans": {
+    "free": {
+      "name": "Free",
+      "body": "For the occasional report"
+    },
+    "plus": {
+      "name": "Plus",
+      "body": "For citizens who report often"
+    },
+    "society": {
+      "name": "Society",
+      "body": "For resident welfare associations"
+    },
+    "business": {
+      "name": "Business",
+      "body": "For shops, offices and campuses"
+    }
+  },
+  "offersTitle": "Choose a plan",
+  "perMonth": "{{count}} reports a month",
+  "price": "{{price}} for {{days}} days",
+  "priceFree": "Free",
+  "buy": "Buy {{plan}}",
+  "currentBadge": "Your plan",
+  "confirm": {
+    "title": "Buy {{plan}}?",
+    "message": "{{price}} for {{days}} days, with {{count}} reports a month.",
+    "action": "Buy now"
+  },
+  "success": "Done. You're on {{plan}} until {{date}}.",
+  "pending": {
+    "title": "Finish your payment",
+    "message": "Complete the payment in your browser, then come back here. Your plan updates as soon as the payment goes through.",
+    "refresh": "I've paid, check again"
+  },
+  "testMode": "Test mode: purchases are approved at once and nothing is charged.",
+  "quota": {
+    "title": "You've used this month's reports",
+    "action": "See plans"
+  },
+  "profileRow": "{{plan}} plan",
+  "profileUsage": "{{used}} of {{limit}} reports this month"
+}

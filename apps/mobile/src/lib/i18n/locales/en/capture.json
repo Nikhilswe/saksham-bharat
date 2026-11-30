@@ -1,0 +1,69 @@
+{
+  "place": {
+    "finding": "Finding your location",
+    "found": "Location attached, within {{accuracy}} m",
+    "failed": "Couldn't get your location",
+    "retry": "Try again"
+  },
+  "upload": {
+    "title": "Sending your report",
+    "uploading": "Uploading, {{percent}}%",
+    "creating": "Handing it to Saksham",
+    "message": "Keep the app open. On a slow network this can take a minute.",
+    "failed": "The upload didn't finish"
+  },
+  "permission": {
+    "cameraTitle": "Allow the camera and microphone",
+    "cameraMessage": "Saksham records a short video of the problem. The sound helps explain it.",
+    "micTitle": "Allow the microphone",
+    "micMessage": "Saksham listens so you can describe the problem in your own words.",
+    "blockedTitle": "Permission is turned off",
+    "blockedMessage": "Turn it on for Saksham in Settings, then come back."
+  },
+  "video": {
+    "title": "Record a video",
+    "confirmTitle": "Show us it's fixed",
+    "hint": "Point at the problem and hold steady. Up to 60 seconds.",
+    "confirmHint": "Record a few seconds showing the problem is fixed.",
+    "record": "Start recording",
+    "stop": "Stop recording",
+    "timer": "{{elapsed}} of {{max}}",
+    "unavailableTitle": "The camera isn't available",
+    "unavailableMessage": "This device has no camera Saksham can use. You can pick a video from your gallery instead.",
+    "uploadInstead": "Choose from gallery",
+    "previewTitle": "Check your video",
+    "recordedMeta": "{{duration}} long, recorded {{time}}",
+    "retake": "Retake",
+    "use": "Use this video",
+    "sendConfirmation": "Send and close the report",
+    "recordError": "Recording stopped unexpectedly. Please try again."
+  },
+  "voice": {
+    "title": "Tell us the problem",
+    "addDetailsTitle": "Add more details",
+    "subtitle": "Speak in any Indian language. Saksham writes it down.",
+    "start": "Start speaking",
+    "listening": "Listening",
+    "paused": "Paused",
+    "done": "Got it",
+    "detected": "{{language}} detected",
+    "transcriptTitle": "What we heard",
+    "transcriptEmpty": "Start speaking and your words will appear here.",
+    "english": "In English",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Done speaking",
+    "again": "Speak again",
+    "photosTitle": "Photos ({{count}} of {{max}})",
+    "photosHint": "Photos help the department find and fix it.",
+    "camera": "Take a photo",
+    "gallery": "Choose photos",
+    "removePhoto": "Remove photo {{index}}",
+    "photoLabel": "Photo {{index}} of {{total}}",
+    "limit": "That's the maximum of 5 photos.",
+    "review": "Review draft",
+    "addToDraft": "Add to the draft",
+    "needSomething": "Speak or add a photo to continue.",
+    "micError": "The microphone isn't available right now. You can still add photos."
+  }
+}

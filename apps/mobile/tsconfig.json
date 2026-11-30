@@ -1,0 +1,27 @@
+{
+  "extends": "@react-native/typescript-config",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "@app": ["./src/app"],
+      "@app/*": ["./src/app/*"],
+      "@domain": ["./src/domain"],
+      "@domain/*": ["./src/domain/*"],
+      "@data": ["./src/data"],
+      "@data/*": ["./src/data/*"],
+      "@features": ["./src/features"],
+      "@features/*": ["./src/features/*"],
+      "@ui": ["./src/ui"],
+      "@ui/*": ["./src/ui/*"],
+      "@lib": ["./src/lib"],
+      "@lib/*": ["./src/lib/*"]
+    }
+  },
+  "include": ["src", "__tests__", "*.ts", "*.tsx", "jest.setup.ts"],
+  "exclude": ["node_modules", "**/Pods", "android", "ios"]
+}

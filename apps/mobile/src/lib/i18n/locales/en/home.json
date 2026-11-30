@@ -1,0 +1,33 @@
+{
+  "greeting": {
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening"
+  },
+  "citizen": "Citizen",
+  "languagePill": "Change language, currently {{language}}",
+  "hero": {
+    "title": "Show us the problem.",
+    "subtitle": "Record a short video. Saksham writes the complaint and files it with the right department.",
+    "record": "Record a video",
+    "recordHint": "Opens the camera. Up to 60 seconds.",
+    "speak": "Speak",
+    "speakHint": "Describe the problem in your own words",
+    "upload": "Upload",
+    "uploadHint": "Choose a video or up to 5 photos from your gallery"
+  },
+  "active": {
+    "title": "Active reports",
+    "subtitle": "Saksham follows up on these for you",
+    "emptyTitle": "No active reports",
+    "emptyMessage": "When you report a problem, you can follow every step here.",
+    "emptyAction": "Report a problem",
+    "loading": "Loading your reports",
+    "openHint": "Opens tracking for this report",
+    "progress": "Progress",
+    "updated": "Updated {{time}}"
+  },
+  "upload": {
+    "tooLong": "Videos can be up to 60 seconds. Choose a shorter one or record a new video."
+  }
+}

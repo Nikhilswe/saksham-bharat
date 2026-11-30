@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+  <title>Saksham logo</title>
+  <!-- Mark (pin with voice bars) + English and Devanagari wordmarks. Fonts: Inter Bold, Noto Sans Devanagari SemiBold (bundled in the app). -->
+  <g transform="translate(40 40) scale(0.41)">
+    <path d="M260 682C172 586 0 436 0 260a260 260 0 1 1 520 0c0 176-172 326-260 422z" fill="#2FA89B"/>
+    <g fill="#121735">
+      <rect x="132" y="200" width="60" height="120" rx="30"/>
+      <rect x="230" y="140" width="60" height="240" rx="30"/>
+      <rect x="328" y="180" width="60" height="160" rx="30"/>
+    </g>
+  </g>
+  <text x="300" y="196" font-family="Inter, Inter-Bold, -apple-system, sans-serif" font-weight="700" font-size="150" letter-spacing="-3" fill="#121735">Saksham</text>
+  <text x="304" y="296" font-family="Noto Sans Devanagari, NotoSansDevanagari-SemiBold, sans-serif" font-weight="600" font-size="78" fill="#1D7268">सक्षम</text>
+</svg>

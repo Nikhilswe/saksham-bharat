@@ -1,0 +1,21 @@
+{
+  "title": "Schemes",
+  "subtitle": "Government schemes you may be eligible for",
+  "emptyTitle": "Schemes are coming soon",
+  "emptyMessage": "Saksham will help you find schemes you qualify for and apply by voice, in your language.",
+  "previewTitle": "What to expect",
+  "previewItems": {
+    "find": {
+      "title": "Find what you qualify for",
+      "body": "Answer a few questions by voice. No forms."
+    },
+    "apply": {
+      "title": "Apply with help",
+      "body": "Saksham fills in the application and tells you which documents to keep ready."
+    },
+    "track": {
+      "title": "Track every application",
+      "body": "See each application's status here, just like your reports."
+    }
+  }
+}

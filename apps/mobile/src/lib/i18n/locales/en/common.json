@@ -1,0 +1,87 @@
+{
+  "appName": "Saksham",
+  "actions": {
+    "continue": "Continue",
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "saveChanges": "Save changes",
+    "retry": "Try again",
+    "done": "Done",
+    "edit": "Edit",
+    "remove": "Remove",
+    "seeAll": "See all",
+    "notNow": "Not now",
+    "allow": "Allow",
+    "openSettings": "Open Settings",
+    "discard": "Discard",
+    "keepEditing": "Keep editing",
+    "confirm": "Confirm"
+  },
+  "states": {
+    "loading": "Loading",
+    "offlineTitle": "You're offline",
+    "offlineMessage": "Showing what's saved on this phone. Changes will wait until you're back online.",
+    "comingSoon": "Coming soon"
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo_one": "{{count}} minute ago",
+    "minutesAgo_other": "{{count}} minutes ago",
+    "hoursAgo_one": "{{count}} hour ago",
+    "hoursAgo_other": "{{count}} hours ago",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago"
+  },
+  "status": {
+    "DRAFTING": "Drafting",
+    "DRAFT_READY": "Draft ready",
+    "SUBMITTED": "Received",
+    "FILED": "Filed on portal",
+    "ASSIGNED": "Assigned",
+    "RESOLVED_PENDING_CONFIRMATION": "Resolved, please confirm",
+    "CLOSED": "Closed",
+    "FAILED_FILING": "Filing delayed",
+    "ESCALATED": "Escalated",
+    "REJECTED": "Rejected"
+  },
+  "category": {
+    "streetlight": "Streetlight",
+    "water_supply": "Water supply",
+    "sewage_drainage": "Sewage and drainage",
+    "garbage": "Garbage",
+    "roads": "Roads and potholes",
+    "parks_trees": "Parks and trees",
+    "electricity": "Electricity",
+    "public_toilets": "Public toilets",
+    "stray_animals": "Stray animals",
+    "encroachment": "Encroachment",
+    "noise": "Noise",
+    "other": "Other"
+  },
+  "priority": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "urgent": "Urgent"
+  },
+  "sla": {
+    "onTrack_one": "Due in {{count}} day",
+    "onTrack_other": "Due in {{count}} days",
+    "dueSoon_one": "Due in {{count}} day",
+    "dueSoon_other": "Due in {{count}} days",
+    "overdue_one": "Overdue by {{count}} day",
+    "overdue_other": "Overdue by {{count}} days"
+  },
+  "nav": {
+    "home": "Home",
+    "reports": "Reports",
+    "schemes": "Schemes",
+    "profile": "Profile"
+  },
+  "a11y": {
+    "step": "Step {{current}} of {{total}}",
+    "progress": "Progress"
+  }
+}

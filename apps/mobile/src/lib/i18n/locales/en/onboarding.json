@@ -1,0 +1,93 @@
+{
+  "language": {
+    "tagline": "Report civic problems by video or voice",
+    "title": "Choose your language",
+    "subtitle": "Saksham will speak to you in this language. You can change it any time in Profile.",
+    "label": "App language",
+    "moreTitle": "More languages are coming",
+    "moreMessage": "You can already speak your complaint in any Indian language. The app itself will be available in all 22 scheduled languages."
+  },
+  "phone": {
+    "title": "Your mobile number",
+    "subtitle": "We'll send a 6-digit code by SMS to sign you in. No password needed.",
+    "label": "Mobile number",
+    "placeholder": "98765 43210",
+    "prefix": "+91",
+    "helper": "Indian mobile numbers only",
+    "invalid": "Enter a valid 10-digit Indian mobile number",
+    "send": "Send code",
+    "privacyTitle": "Your number stays private",
+    "privacyMessage": "It's used only to sign you in and to send updates you agree to. Departments never see it."
+  },
+  "otp": {
+    "title": "Enter the code",
+    "subtitle": "We sent a 6-digit code to {{phone}}",
+    "label": "6-digit code",
+    "verify": "Verify and continue",
+    "resendIn": "Resend code in {{seconds}} s",
+    "resend": "Resend code",
+    "resent": "A new code is on its way.",
+    "changeNumber": "Change number",
+    "wrong": "That code doesn't match. Check the SMS and try again.",
+    "expired": "This code has expired. Ask for a new one.",
+    "devTitle": "Development code: {{code}}",
+    "devMessage": "Mock sign-in. A real SMS is sent in production."
+  },
+  "consent": {
+    "title": "Your privacy, your choice",
+    "subtitle": "Saksham asks before it uses your information. The first three are needed to file a complaint. The rest are up to you.",
+    "requiredTitle": "Needed to report a problem",
+    "optionalTitle": "Optional",
+    "version": "Notice version {{version}}, under the Digital Personal Data Protection Act, 2023",
+    "requiredHint": "Turn on the three required items to continue.",
+    "agree": "Agree and continue",
+    "changeLater": "You can review or withdraw consent any time in Profile.",
+    "purposes": {
+      "media_processing": {
+        "title": "Understand your video, voice and photos",
+        "body": "Saksham listens to and watches what you record to write your complaint for you. Recordings are deleted from our servers once your complaint is closed."
+      },
+      "location": {
+        "title": "Use your location",
+        "body": "Your location finds the right ward and department. We attach it to the complaint, never to your profile."
+      },
+      "portal_sharing": {
+        "title": "Share your complaint with the government",
+        "body": "We file your complaint on the official portal for your area. Faces and number plates are blurred first, and your phone number is not shared."
+      },
+      "notifications": {
+        "title": "Send me updates",
+        "body": "Get a notification or SMS when your complaint is filed, assigned or resolved."
+      },
+      "model_improvement": {
+        "title": "Help improve Saksham",
+        "body": "Use reports with names, faces and numbers removed to make Saksham better at understanding Indian languages."
+      }
+    }
+  },
+  "permissions": {
+    "title": "Before your phone asks",
+    "subtitle": "Your phone will ask for permission the first time each one is needed. Here's why Saksham needs them.",
+    "camera": {
+      "title": "Camera",
+      "body": "To record a short video or take photos of the problem."
+    },
+    "microphone": {
+      "title": "Microphone",
+      "body": "So you can describe the problem in your own words."
+    },
+    "location": {
+      "title": "Location",
+      "body": "So your report reaches the right ward and department."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "body": "So we can tell you when something changes on your complaint."
+    },
+    "granted": "Allowed",
+    "blocked": "Turned off. You can turn it on in Settings.",
+    "unavailable": "Not available on this phone",
+    "finish": "Start using Saksham",
+    "later": "Skip for now"
+  }
+}

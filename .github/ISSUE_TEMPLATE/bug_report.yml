@@ -1,0 +1,41 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly
+labels: [bug, triage]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Do not include citizen personal data (phone, exact location, faces).
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: '1. Open Home  2. Tap Record a video  3. ...'
+    validations: { required: true }
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options: [Android, iOS]
+    validations: { required: true }
+  - type: dropdown
+    id: flavor
+    attributes:
+      label: Flavor
+      options: [dev, staging, prod]
+  - type: input
+    id: version
+    attributes:
+      label: App version / commit
+  - type: input
+    id: device
+    attributes:
+      label: Device and OS version

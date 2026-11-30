@@ -1,0 +1,109 @@
+name: Backend
+
+on:
+  pull_request:
+    paths:
+      - backend/**
+      - packages/contracts/**
+      - .dockerignore
+      - docker-compose.yml
+      - pnpm-lock.yaml
+      - .github/workflows/backend.yml
+  push:
+    branches: [main]
+    paths:
+      - backend/**
+      - packages/contracts/**
+      - .dockerignore
+      - docker-compose.yml
+      - pnpm-lock.yaml
+      - .github/workflows/backend.yml
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    name: Contract and OpenAPI drift
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/contracts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        working-directory: .
+      - run: pnpm validate
+      # The API serves and tests against openapi.json; it must match the zod schemas.
+      - name: openapi.json is up to date
+        run: |
+          pnpm openapi
+          git diff --exit-code -- openapi/openapi.json || {
+            echo "::error::openapi.json is stale. Run 'pnpm openapi' in packages/contracts and commit it."
+            exit 1
+          }
+
+  checks:
+    name: Unit and integration tests
+    needs: contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      # Unit tests and coverage gates (ADR 0008), then Postgres, S3, SQS and the end-to-end
+      # journey in Testcontainers (GitHub's runners have Docker).
+      - run: ./gradlew check integrationTest --console=plain
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-test-reports
+          path: |
+            backend/*/build/reports/tests/
+            backend/*/build/reports/jacoco/
+          retention-days: 14
+
+  images:
+    name: Docker images
+    needs: contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      # Same Dockerfile, context and .dockerignore as docker compose and CDK.
+      - name: Build api
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: backend/Dockerfile
+          target: api
+          push: false
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+      - name: Build worker
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: backend/Dockerfile
+          target: worker
+          push: false
+          cache-from: type=gha,scope=worker
+          cache-to: type=gha,mode=max,scope=worker

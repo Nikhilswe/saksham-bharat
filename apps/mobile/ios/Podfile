@@ -1,0 +1,69 @@
+def node_require(script)
+  # Resolve scripts with node to allow for hoisting (pnpm monorepo, ADR 0010).
+  require Pod::Executable.execute_command('node', ['-p',
+    "require.resolve(
+      '#{script}',
+      {paths: [process.argv[1]]},
+    )", __dir__]).strip
+end
+
+node_require('react-native/scripts/react_native_pods.rb')
+node_require('react-native-permissions/scripts/setup.rb')
+
+platform :ios, min_ios_version_supported
+prepare_react_native_project!
+
+# Only the permissions the app asks for (docs/native.md). Each needs a usage string in Info.plist.
+setup_permissions([
+  'Camera',
+  'Microphone',
+  'LocationWhenInUse',
+  'PhotoLibrary',
+  'Notifications',
+])
+
+# Build configurations per flavor (created by scripts/ios/configure-flavors.rb).
+project 'Saksham',
+        'Debug' => :debug, 'Release' => :release,
+        'Debug-Dev' => :debug, 'Release-Dev' => :release,
+        'Debug-Staging' => :debug, 'Release-Staging' => :release
+
+# react-native-config env file per build configuration.
+ENVFILES = {
+  'Debug' => '.env.prod', 'Release' => '.env.prod',
+  'Debug-Dev' => '.env.dev', 'Release-Dev' => '.env.dev',
+  'Debug-Staging' => '.env.staging', 'Release-Staging' => '.env.staging',
+}.freeze
+
+linkage = ENV['USE_FRAMEWORKS']
+if linkage != nil
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  use_frameworks! :linkage => linkage.to_sym
+end
+
+target 'Saksham' do
+  config = use_native_modules!
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  post_install do |installer|
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
+    )
+
+    installer.pods_project.targets.each do |target|
+      next unless target.name == 'react-native-config'
+
+      target.build_configurations.each do |build_config|
+        build_config.build_settings['ENVFILE'] = ENVFILES.fetch(build_config.name)
+      end
+    end
+  end
+end

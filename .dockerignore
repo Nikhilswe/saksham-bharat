@@ -1,0 +1,22 @@
+# Image builds (Docker Compose and CDK) need only backend/ and the generated API contract.
+# Exclusions are listed explicitly, with no "!" re-includes, so Docker and CDK read them the
+# same way and can skip whole directories (apps/ and node_modules/ are gigabytes).
+apps
+node_modules
+**/node_modules
+.git
+.claude
+.idea
+.github
+.husky
+docs
+*.md
+packages/*/src
+packages/*/scripts
+packages/*/test
+packages/*/coverage
+backend/.gradle
+backend/**/.gradle
+backend/**/build
+backend/**/cdk.out
+backend/**/*.iml

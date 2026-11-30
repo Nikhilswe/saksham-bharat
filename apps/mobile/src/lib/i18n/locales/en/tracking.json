@@ -1,0 +1,113 @@
+{
+  "reports": {
+    "title": "Your reports",
+    "subtitle": "Every complaint you've filed with Saksham",
+    "filterLabel": "Show",
+    "filters": {
+      "active": "Active",
+      "resolved": "Closed",
+      "all": "All"
+    },
+    "emptyTitle": "Nothing here yet",
+    "emptyMessage": "Reports you file will appear here with their progress.",
+    "emptyAction": "Report a problem",
+    "loading": "Loading your reports",
+    "openHint": "Opens tracking for this report"
+  },
+  "complaint": {
+    "title": "Track report",
+    "loading": "Loading this report",
+    "reference": "Reference {{ref}}",
+    "place": "{{ward}} · {{department}}",
+    "timelineTitle": "Progress",
+    "steps": {
+      "received": {
+        "title": "Received",
+        "done": "Saksham received your report on {{date}}"
+      },
+      "filed": {
+        "title": "Filed on portal",
+        "done": "Portal reference {{ref}}",
+        "pending": "Saksham is filing this with the department"
+      },
+      "assigned": {
+        "title": "Assigned",
+        "done": "Assigned to an officer on {{date}}",
+        "pending": "Waiting for the department to assign an officer"
+      },
+      "resolved": {
+        "title": "Resolved",
+        "done": "You confirmed the fix on {{date}}",
+        "pending": "You'll confirm the fix with a quick video"
+      }
+    },
+    "stateLabels": {
+      "done": "completed",
+      "current": "in progress",
+      "upcoming": "not started yet"
+    },
+    "followUpTitle": "Saksham follows up for you",
+    "followUpMessage": "If there's no progress, we'll chase the department on {{date}}.",
+    "alerts": {
+      "escalated": {
+        "title": "Escalated",
+        "message": "This report has gone to a senior officer because it wasn't resolved in time."
+      },
+      "failedFiling": {
+        "title": "Filing is delayed",
+        "message": "The portal didn't accept the report yet. Saksham keeps retrying, so you don't need to do anything."
+      },
+      "rejected": {
+        "title": "The department rejected this report",
+        "message": "You can report it again with more detail if the problem is still there."
+      },
+      "awaitingConfirmation": {
+        "title": "The department says it's fixed",
+        "message": "Is it really fixed? Record a quick video to confirm, or tell us it isn't."
+      }
+    },
+    "draftTitle": "This report hasn't been submitted",
+    "draftMessage": "Review the draft and submit it to file your complaint.",
+    "draftAction": "Review draft",
+    "actionsTitle": "Need something?",
+    "actions": {
+      "askUpdate": "Ask for an update",
+      "askUpdateHint": "Record a voice note or type a question for the department",
+      "escalate": "Escalate",
+      "escalateHint": "Send this report to a senior officer",
+      "confirm": "Yes, it's fixed",
+      "confirmHint": "Record a quick video to confirm the fix",
+      "reopen": "It's not fixed"
+    },
+    "escalateConfirm": {
+      "title": "Escalate this report?",
+      "message": "Saksham will send it to a senior officer and tell the department it's overdue.",
+      "confirm": "Escalate"
+    },
+    "reopenConfirm": {
+      "title": "Tell the department it isn't fixed?",
+      "message": "Saksham will reopen the report and escalate it.",
+      "confirm": "It isn't fixed"
+    },
+    "escalated": "Escalated. A senior officer will look at this report.",
+    "reopened": "Reopened and escalated.",
+    "updateRequested": "Done. Saksham has asked the department for an update.",
+    "detailsTitle": "What you reported"
+  },
+  "askUpdate": {
+    "title": "Ask for an update",
+    "subtitle": "Saksham passes your question to the department and tells you when they reply.",
+    "voiceTitle": "Voice note",
+    "record": "Record a voice note",
+    "stop": "Stop recording",
+    "recording": "Recording, {{time}}",
+    "recorded": "Voice note ready, {{time}}",
+    "again": "Record again",
+    "micError": "The microphone isn't available. You can type your question instead.",
+    "textTitle": "Or type your question",
+    "textLabel": "Your question",
+    "textPlaceholder": "For example: When will the work start?",
+    "send": "Send",
+    "uploading": "Sending your voice note"
+  }
+}

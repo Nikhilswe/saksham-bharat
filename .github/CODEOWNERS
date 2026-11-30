@@ -1,0 +1,9 @@
+# Code owners review and approve changes in their area.
+# Owners are GitHub users or teams. Fill these in once the GitHub org/repo exists;
+# an unknown owner makes GitHub reject the file, so lines stay commented until then.
+#
+# *                      @<org>/core
+# /docs/adr/             @<org>/core
+# /android/ /ios/        @<org>/mobile-native
+# /src/domain/           @<org>/core
+# /.github/              @<org>/core

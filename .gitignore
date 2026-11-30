@@ -1,0 +1,73 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+xcuserdata/
+
+# OS
+.DS_Store
+
+# Node
+node_modules/
+coverage/
+*.log
+.metro-health-check*
+
+# Env: only .env.example is committed (docs/native.md)
+.env
+.env.*
+!.env.example
+
+# iOS
+**/ios/build/
+**/ios/Pods/
+**/ios/tmp.xcconfig
+**/.xcode.env.local
+DerivedData/
+*.ipa
+*.hmap
+*.xcuserstate
+
+# Android
+**/android/.gradle/
+**/android/build/
+**/android/app/build/
+**/android/.kotlin/
+**/android/local.properties
+.cxx/
+*.hprof
+*.keystore
+!debug.keystore
+*.aab
+*.apk
+
+# Ruby
+**/vendor/bundle/
+
+# Bundles
+*.jsbundle
+
+# fastlane
+**/fastlane/report.xml
+**/fastlane/Preview.html
+**/fastlane/screenshots
+**/fastlane/test_output
+
+# Backend
+**/cdk.out/
+**/dist/
+.docker-data/
+
+# Claude Code agent worktrees
+.claude/
+
+# Gradle
+backend/**/.gradle/
+backend/**/build/
+backend/buildSrc/.kotlin/
+
+# Internal (not published)
+docs/
+saksham-*-prompt.md
+output/
+tmp/

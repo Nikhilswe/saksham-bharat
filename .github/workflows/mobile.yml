@@ -1,0 +1,115 @@
+name: Mobile
+
+on:
+  pull_request:
+    paths:
+      - apps/mobile/**
+      - packages/contracts/**
+      - pnpm-lock.yaml
+      - .github/workflows/mobile.yml
+  push:
+    branches: [main]
+    paths:
+      - apps/mobile/**
+      - packages/contracts/**
+      - pnpm-lock.yaml
+      - .github/workflows/mobile.yml
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Typecheck, lint, test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        working-directory: .
+      - run: pnpm env:setup
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm format:check
+      - name: Unit tests with coverage gate (ADR 0008)
+        run: pnpm test:coverage --ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: apps/mobile/coverage/
+          retention-days: 14
+
+  android:
+    name: Android build (devDebug)
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm env:setup
+        working-directory: apps/mobile
+      - run: ./gradlew assembleDevDebug --no-daemon
+        working-directory: apps/mobile/android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-dev-debug
+          path: apps/mobile/android/app/build/outputs/apk/dev/debug/*.apk
+          retention-days: 7
+
+  ios:
+    name: iOS build (Dev, simulator)
+    needs: checks
+    # macOS runners are billed on private repos; enable with the ENABLE_IOS_CI
+    # repository variable once approved (PLAN.md, risks).
+    if: vars.ENABLE_IOS_CI == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+          working-directory: apps/mobile
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm env:setup
+        working-directory: apps/mobile
+      - run: bundle exec pod install
+        working-directory: apps/mobile/ios
+      - name: xcodebuild
+        working-directory: apps/mobile/ios
+        run: |
+          xcodebuild -workspace Saksham.xcworkspace -scheme Saksham-Dev \
+            -configuration Debug-Dev -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build

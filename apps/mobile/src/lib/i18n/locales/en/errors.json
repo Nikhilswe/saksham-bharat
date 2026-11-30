@@ -1,0 +1,20 @@
+{
+  "VALIDATION_FAILED": "Some details need fixing. Check the highlighted fields.",
+  "UNAUTHENTICATED": "Your session has ended. Please sign in again.",
+  "FORBIDDEN": "You can't do that with this account.",
+  "NOT_FOUND": "We couldn't find that. It may have been removed.",
+  "CONFLICT": "This changed while you were away. We've loaded the latest version.",
+  "ILLEGAL_TRANSITION": "That action isn't available any more. Refresh to see the latest status.",
+  "CONSENT_REQUIRED": "Saksham needs your consent before it can do this.",
+  "RATE_LIMITED": "Too many tries. Please wait a moment and try again.",
+  "QUOTA_EXCEEDED": "You've used all your reports for this month. Choose a plan to report more.",
+  "UPSTREAM_UNAVAILABLE": "The government portal isn't responding. We'll keep trying.",
+  "INTERNAL": "Something went wrong on our side. Please try again.",
+  "OFFLINE": "You're offline. Connect to the internet and try again.",
+  "TIMEOUT": "This is taking too long. Check your connection and try again.",
+  "PERMISSION_DENIED": "Saksham doesn't have permission to do this. You can allow it in Settings.",
+  "DEVICE_UNAVAILABLE": "This phone can't do that right now.",
+  "CANCELLED": "Cancelled.",
+  "UNKNOWN": "Something went wrong. Please try again.",
+  "loadFailed": "Couldn't load this"
+}

@@ -1,0 +1,81 @@
+# Versions pinned under the 7-day release-age rule (ADR 0024). Update via Dependabot.
+[versions]
+guice = "7.0.0"
+jakarta-inject = "2.0.1"
+javalin = "7.2.4"
+jackson = "2.23.0"
+jdbi = "3.55.0"
+spotbugs-annotations = "4.10.5"
+flyway = "13.13.0"
+hikari = "7.1.0"
+postgresql = "42.7.14"
+typesafe-config = "1.4.10"
+logback = "1.6.8"
+logstash-encoder = "9.0"
+slf4j = "2.0.20"
+resilience4j = "2.4.0"
+nimbus-jose-jwt = "10.10"
+awssdk = "2.59.6"
+libphonenumber = "9.0.44"
+junit = "6.1.3"
+assertj = "3.27.7"
+mockito = "5.24.0"
+testcontainers = "2.0.5"
+awaitility = "4.3.0"
+openapi-request-validator = "3.0.0"
+micrometer = "1.18.0"
+aws-cdk = "2.278.0"
+constructs = "10.8.1"
+cdk-nag = "3.1.0"
+
+[libraries]
+guice = { module = "com.google.inject:guice", version.ref = "guice" }
+jakarta-inject = { module = "jakarta.inject:jakarta.inject-api", version.ref = "jakarta-inject" }
+javalin = { module = "io.javalin:javalin", version.ref = "javalin" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
+jackson-jsr310 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jsr310", version.ref = "jackson" }
+jackson-jdk8 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jdk8", version.ref = "jackson" }
+jdbi-core = { module = "org.jdbi:jdbi3-core", version.ref = "jdbi" }
+jdbi-postgres = { module = "org.jdbi:jdbi3-postgres", version.ref = "jdbi" }
+# JDBI's class files reference these annotations; needed at compile time only.
+spotbugs-annotations = { module = "com.github.spotbugs:spotbugs-annotations", version.ref = "spotbugs-annotations" }
+flyway-core = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
+flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
+hikari = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+typesafe-config = { module = "com.typesafe:config", version.ref = "typesafe-config" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+logstash-encoder = { module = "net.logstash.logback:logstash-logback-encoder", version.ref = "logstash-encoder" }
+resilience4j-retry = { module = "io.github.resilience4j:resilience4j-retry", version.ref = "resilience4j" }
+resilience4j-circuitbreaker = { module = "io.github.resilience4j:resilience4j-circuitbreaker", version.ref = "resilience4j" }
+nimbus-jose-jwt = { module = "com.nimbusds:nimbus-jose-jwt", version.ref = "nimbus-jose-jwt" }
+awssdk-bom = { module = "software.amazon.awssdk:bom", version.ref = "awssdk" }
+awssdk-s3 = { module = "software.amazon.awssdk:s3" }
+awssdk-sqs = { module = "software.amazon.awssdk:sqs" }
+awssdk-sns = { module = "software.amazon.awssdk:sns" }
+awssdk-cognito = { module = "software.amazon.awssdk:cognitoidentityprovider" }
+awssdk-bedrockruntime = { module = "software.amazon.awssdk:bedrockruntime" }
+awssdk-rekognition = { module = "software.amazon.awssdk:rekognition" }
+awssdk-transcribe = { module = "software.amazon.awssdk:transcribe" }
+awssdk-translate = { module = "software.amazon.awssdk:translate" }
+awssdk-http-urlconnection = { module = "software.amazon.awssdk:url-connection-client" }
+libphonenumber = { module = "com.googlecode.libphonenumber:libphonenumber", version.ref = "libphonenumber" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+assertj = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+mockito = { module = "org.mockito:mockito-core", version.ref = "mockito" }
+mockito-junit = { module = "org.mockito:mockito-junit-jupiter", version.ref = "mockito" }
+testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version.ref = "testcontainers" }
+testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql" }
+testcontainers-junit = { module = "org.testcontainers:testcontainers-junit-jupiter" }
+testcontainers-core = { module = "org.testcontainers:testcontainers" }
+awaitility = { module = "org.awaitility:awaitility", version.ref = "awaitility" }
+openapi-request-validator = { module = "com.atlassian.oai:openapi-request-validator-core", version.ref = "openapi-request-validator" }
+micrometer-core = { module = "io.micrometer:micrometer-core", version.ref = "micrometer" }
+micrometer-prometheus = { module = "io.micrometer:micrometer-registry-prometheus", version.ref = "micrometer" }
+micrometer-cloudwatch = { module = "io.micrometer:micrometer-registry-cloudwatch2", version.ref = "micrometer" }
+aws-cdk-lib = { module = "software.amazon.awscdk:aws-cdk-lib", version.ref = "aws-cdk" }
+constructs = { module = "software.constructs:constructs", version.ref = "constructs" }
+cdk-nag = { module = "io.github.cdklabs:cdknag", version.ref = "cdk-nag" }

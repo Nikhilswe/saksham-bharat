@@ -1,0 +1,99 @@
+# The whole Saksham backend on one machine: `pnpm stack:up` (or `docker compose up --build`).
+# The test environment (ADR 0023, 0024) needs no AWS account and no paid services:
+#   Postgres · SeaweedFS (S3 API) · ElasticMQ (SQS API) · API · worker
+# Mock AI, mock portal, local OTP (code 123456) and log-only notifications.
+#
+#   API           http://localhost:8088        (contract at /openapi.json, explorer at /docs)
+#   API metrics   http://localhost:9098/metrics
+#   Worker metrics http://localhost:9099/metrics
+#   Postgres      localhost:5433 (saksham / saksham)
+
+name: saksham
+
+x-backend: &backend
+  build: &build
+    context: .
+    dockerfile: backend/Dockerfile
+  environment:
+    SAKSHAM_ENV: test
+  depends_on:
+    postgres: { condition: service_healthy }
+    s3: { condition: service_healthy }
+    sqs: { condition: service_healthy }
+  restart: unless-stopped
+  develop:
+    # `docker compose up --watch` rebuilds the services when backend code or the contract changes.
+    watch:
+      - { action: rebuild, path: backend, ignore: [build/, .gradle/, '**/build/'] }
+      - { action: rebuild, path: packages/contracts/openapi/openapi.json }
+
+services:
+  postgres:
+    image: postgres:16.15-alpine3.23
+    environment:
+      POSTGRES_DB: saksham
+      POSTGRES_USER: saksham
+      POSTGRES_PASSWORD: saksham
+    # Use 5433 on the host so Saksham can coexist with an engineer's local Postgres.
+    ports: ['5433:5432']
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U saksham -d saksham']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  s3:
+    image: chrislusf/seaweedfs:4.54
+    command: server -dir=/data -s3 -s3.port=8333
+    ports: ['8333:8333']
+    volumes: [s3:/data]
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'wget --quiet --spider http://127.0.0.1:9333/cluster/healthz || exit 1',
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  sqs:
+    image: softwaremill/elasticmq-native:1.7.1
+    ports: ['9324:9324', '9325:9325'] # 9325: ElasticMQ's queue browser
+    healthcheck:
+      test: ['CMD-SHELL', 'nc -z 127.0.0.1 9324 || exit 1']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    <<: *backend
+    build: { <<: *build, target: api }
+    # Non-default host ports let this stack run alongside another local service.
+    ports: ['8088:8080', '9098:9090']
+
+  worker:
+    <<: *backend
+    build: { <<: *build, target: worker }
+    ports: ['9099:9090']
+    depends_on:
+      postgres: { condition: service_healthy }
+      s3: { condition: service_healthy }
+      sqs: { condition: service_healthy }
+      # The API applies migrations and creates the bucket and queues first.
+      api: { condition: service_healthy }
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'curl --fail --silent http://localhost:9090/metrics > /dev/null || exit 1',
+        ]
+      interval: 10s
+      timeout: 3s
+      start_period: 40s
+      retries: 5
+
+volumes:
+  postgres:
+  s3:

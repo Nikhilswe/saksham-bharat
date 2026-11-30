@@ -1,0 +1,17 @@
+packages:
+  - apps/*
+  - packages/*
+
+# React Native's Metro and native autolinking expect a flat node_modules.
+nodeLinker: hoisted
+engineStrict: true
+# Supply-chain guard: don't install versions published in the last 7 days.
+minimumReleaseAge: 10080
+# Dependency install scripts are blocked by default; allow only those that need one.
+# esbuild fetches its platform binary (used by tsx, drizzle-kit and vitest).
+allowBuilds:
+  esbuild: true
+  # Pulled in by testcontainers; optional native speed-ups and a notice, not needed.
+  cpu-features: false
+  ssh2: false
+  protobufjs: false

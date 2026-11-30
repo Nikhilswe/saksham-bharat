@@ -1,0 +1,29 @@
+{
+  "name": "saksham-bharat",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@11.2.2",
+  "engines": {
+    "node": ">=24.3.0"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "mobile": "pnpm --filter @saksham/mobile",
+    "validate": "pnpm -r --if-present validate",
+    "test": "pnpm -r --if-present test",
+    "format:check": "prettier --check .",
+    "stack:up": "docker compose up --build --watch",
+    "stack:start": "docker compose up --build --detach --wait",
+    "stack:down": "docker compose down",
+    "stack:reset": "docker compose down --volumes --remove-orphans",
+    "stack:logs": "docker compose logs --follow --tail=100"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.2.4",
+    "@commitlint/config-conventional": "21.2.4",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.1",
+    "prettier": "3.10.1"
+  }
+}
