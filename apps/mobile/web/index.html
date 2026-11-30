@@ -4,26 +4,85 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#2FA89B" />
-    <meta name="description" content="Saksham Bharat: show the problem in any Indian language. We write the complaint, file it and follow it up until it's fixed." />
-    <title>Saksham Bharat</title>
+    <meta name="description" content="Saksham Bharat: show the problem in any Indian language. We write the complaint, file it with the right department and follow it up until it's fixed." />
+    <link rel="icon" type="image/svg+xml" href="/logo-mark.svg" />
+    <title>Saksham Bharat · Beta</title>
     <style>
-@font-face { font-family: 'Inter-Regular'; src: url('/fonts/Inter-Regular.ttf') format('truetype'); font-display: swap; }
-@font-face { font-family: 'Inter-Medium'; src: url('/fonts/Inter-Medium.ttf') format('truetype'); font-display: swap; }
-@font-face { font-family: 'Inter-SemiBold'; src: url('/fonts/Inter-SemiBold.ttf') format('truetype'); font-display: swap; }
-@font-face { font-family: 'Inter-Bold'; src: url('/fonts/Inter-Bold.ttf') format('truetype'); font-display: swap; }
-@font-face { font-family: 'NotoSansDevanagari-Regular'; src: url('/fonts/NotoSansDevanagari-Regular.ttf') format('truetype'); font-display: swap; }
-@font-face { font-family: 'NotoSansDevanagari-Medium'; src: url('/fonts/NotoSansDevanagari-Medium.ttf') format('truetype'); font-display: swap; }
-@font-face { font-family: 'NotoSansDevanagari-SemiBold'; src: url('/fonts/NotoSansDevanagari-SemiBold.ttf') format('truetype'); font-display: swap; }
-@font-face { font-family: 'NotoSansDevanagari-Bold'; src: url('/fonts/NotoSansDevanagari-Bold.ttf') format('truetype'); font-display: swap; }
-      html, body, #root { height: 100%; margin: 0; }
-      body { overflow: hidden; background: #F4F6F5; }
-      @media (prefers-color-scheme: dark) { body { background: #0E1715; } }
-      #root { display: flex; }
-      /* Phone-width column on wide screens, like the app it is. */
-      @media (min-width: 720px) { #root > div { max-width: 480px; margin: 0 auto; box-shadow: 0 0 0 1px rgba(0,0,0,0.04), 0 20px 60px rgba(0,0,0,0.08); } }
+      @font-face { font-family: 'Inter-Regular'; src: url('/fonts/Inter-Regular.ttf') format('truetype'); font-display: swap; }
+      @font-face { font-family: 'Inter-Medium'; src: url('/fonts/Inter-Medium.ttf') format('truetype'); font-display: swap; }
+      @font-face { font-family: 'Inter-SemiBold'; src: url('/fonts/Inter-SemiBold.ttf') format('truetype'); font-display: swap; }
+      @font-face { font-family: 'Inter-Bold'; src: url('/fonts/Inter-Bold.ttf') format('truetype'); font-display: swap; }
+      @font-face { font-family: 'NotoSansDevanagari-Regular'; src: url('/fonts/NotoSansDevanagari-Regular.ttf') format('truetype'); font-display: swap; }
+      @font-face { font-family: 'NotoSansDevanagari-Medium'; src: url('/fonts/NotoSansDevanagari-Medium.ttf') format('truetype'); font-display: swap; }
+      @font-face { font-family: 'NotoSansDevanagari-SemiBold'; src: url('/fonts/NotoSansDevanagari-SemiBold.ttf') format('truetype'); font-display: swap; }
+      @font-face { font-family: 'NotoSansDevanagari-Bold'; src: url('/fonts/NotoSansDevanagari-Bold.ttf') format('truetype'); font-display: swap; }
+
+      /* Colours are the app's theme tokens (src/ui/theme/tokens), light and dark. */
+      :root {
+        --page: #E9EDF5; --app: #F4F6FA; --surface: #FFFFFF; --border: #D5DAE6;
+        --text: #121735; --text-2: #5A6080; --accent: #2FA89B; --accent-text: #1D7268;
+        --accent-subtle: #D3F0EB; --mark-bars: #121735;
+        --shadow: 0 1px 2px rgba(18,23,53,0.06), 0 24px 64px rgba(18,23,53,0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page: #090C19; --app: #0E1224; --surface: #1A2038; --border: #343C5E;
+          --text: #F2F4FA; --text-2: #A6ADC8; --accent: #2FA89B; --accent-text: #6ED3C6;
+          --accent-subtle: rgba(47,168,155,0.14); --mark-bars: #0E1224;
+          --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 24px 64px rgba(0,0,0,0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body { background: var(--app); color: var(--text); font-family: 'Inter-Regular', system-ui, sans-serif; overflow: hidden; }
+      .shell { height: 100%; display: flex; }
+      .intro { display: none; }
+      /* Phones and small windows: the app, full screen, clear of the notch and the top edge. */
+      .frame { flex: 1; display: flex; flex-direction: column; background: var(--app);
+               padding-top: max(env(safe-area-inset-top), 10px); min-width: 0; }
+      #root { flex: 1; display: flex; min-height: 0; }
+
+      /* Laptops and desktops: what Saksham is on the left, the app on the right. */
+      @media (min-width: 1024px) {
+        body { background: var(--page); }
+        .shell { align-items: center; justify-content: center; gap: clamp(48px, 7vw, 112px); padding: 32px; }
+        .intro { display: block; max-width: 460px; }
+        .frame { flex: none; width: 420px; height: min(880px, calc(100vh - 64px)); border-radius: 28px;
+                 overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); padding-top: 8px; }
+      }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .mark { width: 34px; height: 44px; }
+      .brand-name { font-family: 'Inter-Bold'; font-size: 22px; letter-spacing: -0.2px; }
+      .beta { font-family: 'Inter-SemiBold'; font-size: 12px; color: var(--accent-text); background: var(--accent-subtle);
+               padding: 4px 10px; border-radius: 999px; letter-spacing: 0.3px; }
+      h1 { font-family: 'Inter-Bold'; font-size: 44px; line-height: 1.1; letter-spacing: -1px; margin: 36px 0 14px; }
+      .lead { font-size: 17px; line-height: 1.6; color: var(--text-2); margin: 0; }
+      ol { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 18px; }
+      li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; }
+      .n { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-family: 'Inter-SemiBold';
+            background: var(--surface); border: 1px solid var(--border); color: var(--accent-text); }
+      li b { display: block; font-family: 'Inter-SemiBold'; font-weight: normal; font-size: 16px; margin-bottom: 2px; }
+      li span { font-size: 15px; line-height: 1.5; color: var(--text-2); }
+      .note { margin-top: 32px; padding: 16px 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border);
+               font-size: 14px; line-height: 1.55; color: var(--text-2); }
+      .note b { color: var(--text); font-family: 'Inter-SemiBold'; font-weight: normal; }
+      .note code { font-family: 'Inter-Bold'; color: var(--accent-text); font-size: 15px; letter-spacing: 1px; }
     </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div class="shell">
+      <aside class="intro" aria-label="About Saksham Bharat">
+        <div class="brand"><svg class="mark" viewBox="252 186 520 682" aria-hidden="true"><path d="M512 868C424 772 252 622 252 446a260 260 0 1 1 520 0c0 176-172 326-260 422z" fill="var(--accent)"/><g fill="var(--mark-bars)"><rect x="384" y="386" width="60" height="120" rx="30"/><rect x="482" y="326" width="60" height="240" rx="30"/><rect x="580" y="366" width="60" height="160" rx="30"/></g></svg><span class="brand-name">Saksham Bharat</span><span class="beta">BETA</span></div>
+        <h1>Show the problem.<br />We'll get it fixed.</h1>
+        <p class="lead">Report a broken streetlight, a pothole or overflowing garbage in any Indian language. Saksham writes the complaint, files it with the right department and follows it up until it's resolved.</p>
+        <ol>
+          <li><span class="n">1</span><div><b>Record or speak</b><span>A short video, your voice or photos. Location is attached for you.</span></div></li>
+          <li><span class="n">2</span><div><b>Review the draft</b><span>AI writes the complaint and picks the department. Edit anything.</span></div></li>
+          <li><span class="n">3</span><div><b>Track it to the fix</b><span>Follow every step; Saksham follows up until it's done.</span></div></li>
+        </ol>
+        <div class="note"><b>Beta preview.</b> Sign in with any Indian mobile number and the code <code>123456</code>. No SMS is sent; data is for testing only.</div>
+      </aside>
+      <main class="frame"><div id="root"></div></main>
+    </div>
   </body>
 </html>
