@@ -25,7 +25,7 @@
     "test:coverage": "jest --coverage",
     "validate": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:coverage",
     "web": "webpack serve --config web/webpack.config.js",
-    "web:build": "webpack --config web/webpack.config.js --mode production && mkdir -p web/dist/fonts && cp assets/fonts/*.ttf web/dist/fonts/ && cp web/logo-mark.svg web/dist/"
+    "web:build": "webpack --config web/webpack.config.js --mode production && mkdir -p web/dist/fonts && cp assets/fonts/*.ttf web/dist/fonts/ && cp web/logo-mark.svg web/apple-touch-icon.png web/icon-512.png web/dist/"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.7",
