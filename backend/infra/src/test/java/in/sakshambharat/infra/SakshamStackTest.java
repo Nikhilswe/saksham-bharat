@@ -84,7 +84,10 @@ class SakshamStackTest {
                     .orElseThrow(() -> new AssertionError("no staged build context contains backend/Dockerfile"));
             assertThat(context.resolve("packages/contracts/openapi/openapi.json")).exists();
             assertThat(context.resolve("backend/api/src/main/java")).isDirectory();
-            assertThat(context.resolve("apps")).doesNotExist();
+            // The web image builds from apps/mobile; its native projects (gigabytes) never ship.
+            assertThat(context.resolve("apps/mobile/ios")).doesNotExist();
+            assertThat(context.resolve("apps/mobile/android")).doesNotExist();
+            assertThat(context.resolve("apps/mobile/node_modules")).doesNotExist();
             assertThat(context.resolve("node_modules")).doesNotExist();
             assertThat(context.resolve("backend/api/build")).doesNotExist();
         }

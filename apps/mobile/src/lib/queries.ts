@@ -67,6 +67,20 @@ export function useConsent() {
   });
 }
 
+/**
+ * How often to refresh a complaint while the server is moving it on by itself: drafting takes
+ * seconds (poll fast where the draft is awaited); filing follows submission within seconds to
+ * minutes. Settled states refresh on focus and through the default staleness instead.
+ */
+export function refreshEvery(
+  status: string | undefined,
+  pollWhileDrafting: boolean,
+): number | false {
+  if (status === 'DRAFTING') return pollWhileDrafting ? 1500 : false;
+  if (status === 'SUBMITTED') return 5000;
+  return false;
+}
+
 export function useComplaint(
   id: string,
   options: { pollWhileDrafting?: boolean; enabled?: boolean } = {},
@@ -76,9 +90,8 @@ export function useComplaint(
     queryKey: queryKeys.complaints.detail(id),
     queryFn: () => complaints.get(id),
     enabled: options.enabled ?? true,
-    // While the pipeline drafts, poll so the draft appears without a manual refresh.
     refetchInterval: q =>
-      options.pollWhileDrafting && q.state.data?.status === 'DRAFTING' ? 1500 : false,
+      refreshEvery(q.state.data?.status, options.pollWhileDrafting ?? false),
   });
 }
 

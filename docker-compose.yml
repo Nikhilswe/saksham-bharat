@@ -17,6 +17,8 @@ x-backend: &backend
     dockerfile: backend/Dockerfile
   environment:
     SAKSHAM_ENV: test
+    # Upload URLs are signed for the address the browser can reach (the backend uses s3:8333).
+    S3_PUBLIC_ENDPOINT: http://localhost:8333
   depends_on:
     postgres: { condition: service_healthy }
     s3: { condition: service_healthy }
@@ -97,7 +99,7 @@ services:
 
   # The web app: open http://localhost:3000
   web:
-    build: { context: ., dockerfile: apps/web/Dockerfile }
+    build: { context: ., dockerfile: apps/mobile/web/Dockerfile }
     ports: ['3000:3000']
     depends_on:
       api: { condition: service_healthy }

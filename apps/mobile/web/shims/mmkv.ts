@@ -23,11 +23,18 @@ export function createMMKV(options: { id: string }): MMKV {
       storage()?.removeItem(prefix + key);
       return true;
     },
-    getAllKeys: () => Object.keys(storage() ?? {}).filter(k => k.startsWith(prefix)).map(k => k.slice(prefix.length)),
+    getAllKeys: () =>
+      Object.keys(storage() ?? {})
+        .filter(k => k.startsWith(prefix))
+        .map(k => k.slice(prefix.length)),
     clearAll: () => {
       const s = storage();
       if (!s) return;
-      Object.keys(s).filter(k => k.startsWith(prefix)).forEach(k => s.removeItem(k));
+      Object.keys(s)
+        .filter(k => k.startsWith(prefix))
+        .forEach(k => {
+          s.removeItem(k);
+        });
     },
   };
 }

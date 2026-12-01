@@ -34,6 +34,7 @@ const layer = (from, to) => ({
 export default tseslint.config(
   {
     ignores: [
+      'web/dist/**',
       'android/',
       'ios/',
       'coverage/',
@@ -41,6 +42,7 @@ export default tseslint.config(
       '.bundle/',
       // Tooling config files (CommonJS), linted by Prettier only.
       '*.js',
+      'web/*.js',
       '.*.js',
     ],
   },

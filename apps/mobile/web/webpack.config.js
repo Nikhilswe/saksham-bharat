@@ -12,10 +12,19 @@ const shim = name => path.resolve(__dirname, 'shims', name);
 
 // RN libraries that ship untranspiled JSX/Flow or need the worklets plugin on web.
 const transpile = [
-  'react-native-reanimated', 'react-native-worklets', 'react-native-gesture-handler',
-  'react-native-safe-area-context', 'react-native-screens', 'react-native-svg', '@react-navigation',
-  '@shopify/flash-list', 'react-native-get-random-values', '@react-native-community/netinfo',
-  'react-native-localize', 'react-native-image-picker', 'react-native-is-edge-to-edge',
+  'react-native-reanimated',
+  'react-native-worklets',
+  'react-native-gesture-handler',
+  'react-native-safe-area-context',
+  'react-native-screens',
+  'react-native-svg',
+  '@react-navigation',
+  '@shopify/flash-list',
+  'react-native-get-random-values',
+  '@react-native-community/netinfo',
+  'react-native-localize',
+  'react-native-image-picker',
+  'react-native-is-edge-to-edge',
 ];
 
 module.exports = (env, argv) => ({
@@ -55,8 +64,14 @@ module.exports = (env, argv) => ({
       { test: /\.m?js$/, resolve: { fullySpecified: false } },
       {
         test: /\.[jt]sx?$/,
-        include: [path.join(app, 'src'), __dirname, path.resolve(app, '../../packages/contracts/src'),
-          ...transpile.map(p => new RegExp(`node_modules[\\\\/]${p.replace('/', '[\\\\/]')}`))],
+        include: [
+          path.join(app, 'src'),
+          __dirname,
+          path.resolve(app, '../../packages/contracts/src'),
+          ...transpile.map(
+            p => new RegExp(`node_modules[\\\\/]${p.replace('/', '[\\\\/]')}`),
+          ),
+        ],
         use: {
           loader: 'babel-loader',
           options: {
@@ -66,12 +81,21 @@ module.exports = (env, argv) => ({
             configFile: false,
             cacheDirectory: true,
             sourceType: 'unambiguous',
-            presets: [['module:@react-native/babel-preset', { disableImportExportTransform: true }]],
+            presets: [
+              [
+                'module:@react-native/babel-preset',
+                { disableImportExportTransform: true },
+              ],
+            ],
             plugins: require(path.join(app, 'babel.config.js')).plugins,
           },
         },
       },
-      { test: /\.(png|jpe?g|gif|svg|ttf|otf|woff2?)$/, type: 'asset/resource', generator: { filename: 'assets/[name].[contenthash][ext]' } },
+      {
+        test: /\.(png|jpe?g|gif|svg|ttf|otf|woff2?)$/,
+        type: 'asset/resource',
+        generator: { filename: 'assets/[name].[contenthash][ext]' },
+      },
     ],
   },
   plugins: [
@@ -79,14 +103,20 @@ module.exports = (env, argv) => ({
     new webpack.DefinePlugin({
       __DEV__: JSON.stringify(argv.mode !== 'production'),
       'process.env.NODE_ENV': JSON.stringify(argv.mode ?? 'development'),
-      'process.env.SAKSHAM_DATA_SOURCE': JSON.stringify(process.env.SAKSHAM_DATA_SOURCE ?? 'http'),
-      'process.env.SAKSHAM_BETA_OTP_CODE': JSON.stringify(process.env.SAKSHAM_BETA_OTP_CODE ?? ''),
+      'process.env.SAKSHAM_DATA_SOURCE': JSON.stringify(
+        process.env.SAKSHAM_DATA_SOURCE ?? 'http',
+      ),
+      'process.env.SAKSHAM_BETA_OTP_CODE': JSON.stringify(
+        process.env.SAKSHAM_BETA_OTP_CODE ?? '',
+      ),
     }),
   ],
   devServer: {
     port: 3100,
     historyApiFallback: true,
-    proxy: [{ context: ['/v1', '/health', '/local-media'], target: 'http://localhost:3000' }],
+    proxy: [
+      { context: ['/v1', '/health', '/local-media'], target: 'http://localhost:3000' },
+    ],
   },
   performance: { hints: false },
 });

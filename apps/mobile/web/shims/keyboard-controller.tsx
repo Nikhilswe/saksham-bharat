@@ -1,4 +1,4 @@
-/** react-native-keyboard-controller on the web: browsers handle the keyboard themselves. */
+/** react-native-keyboard-controller on the web: browsers handle the on-screen keyboard themselves. */
 import { type PropsWithChildren } from 'react';
 import { ScrollView, View, type ScrollViewProps, type ViewProps } from 'react-native';
 
@@ -6,11 +6,17 @@ export function KeyboardProvider({ children }: PropsWithChildren) {
   return <>{children}</>;
 }
 
-export function KeyboardAwareScrollView({ children, ...props }: ScrollViewProps & { bottomOffset?: number }) {
-  const { bottomOffset: _ignored, ...rest } = props as ScrollViewProps & { bottomOffset?: number };
-  return <ScrollView {...rest}>{children}</ScrollView>;
+export function KeyboardAwareScrollView(
+  props: ScrollViewProps & { bottomOffset?: number },
+) {
+  const rest = { ...props };
+  delete rest.bottomOffset; // native-only
+  return <ScrollView {...rest} />;
 }
 
-export function KeyboardStickyView({ children, style }: ViewProps & { offset?: unknown }) {
+export function KeyboardStickyView({
+  children,
+  style,
+}: ViewProps & { offset?: unknown }) {
   return <View style={style}>{children}</View>;
 }

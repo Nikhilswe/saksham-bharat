@@ -1,6 +1,6 @@
 /** Web entry: the same App as iOS and Android, rendered with React Native for Web. */
 import NetInfo from '@react-native-community/netinfo';
-import { AppRegistry } from 'react-native';
+import { AppRegistry, type RootTag } from 'react-native';
 
 import App from '../src/app/App';
 
@@ -15,4 +15,10 @@ NetInfo.configure({
 });
 
 AppRegistry.registerComponent('Saksham', () => App);
-AppRegistry.runApplication('Saksham', { rootTag: document.getElementById('root') });
+const root = document.getElementById('root');
+if (!root) throw new Error('index.html is missing #root');
+// react-native-web takes the DOM element; React Native's types only know native root tags.
+AppRegistry.runApplication('Saksham', {
+  rootTag: root as unknown as RootTag,
+  initialProps: {},
+});

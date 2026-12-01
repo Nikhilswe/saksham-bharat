@@ -41,13 +41,15 @@ public final class CreateComplaint {
     private final Transactions tx;
     private final Auditor auditor;
     private final Settings.Quotas quotas;
+    private final Settings.Cities cities;
     private final Metrics metrics;
     private final Clock clock;
     private final Supplier<UUID> ids;
 
     @Inject
     public CreateComplaint(ComplaintRepository complaints, MediaRepository media, BillingRepository billing,
-            Consents consents, Outbox outbox, Transactions tx, Auditor auditor, Settings.Quotas quotas, Metrics metrics,
+            Consents consents, Outbox outbox, Transactions tx, Auditor auditor, Settings.Quotas quotas,
+            Settings.Cities cities, Metrics metrics,
             Clock clock, Supplier<UUID> ids) {
         this.complaints = complaints;
         this.media = media;
@@ -57,6 +59,7 @@ public final class CreateComplaint {
         this.tx = tx;
         this.auditor = auditor;
         this.quotas = quotas;
+        this.cities = cities;
         this.metrics = metrics;
         this.clock = clock;
         this.ids = ids;
@@ -71,7 +74,7 @@ public final class CreateComplaint {
             var year = now.atZone(ZoneOffset.UTC).getYear();
             var publicRef = "SB-%d-%05d".formatted(year, complaints.nextPublicRefNumber(year));
             var complaint = Complaint.create(new ComplaintId(ids.get()), publicRef, caller.userId(), input.mediaIds(),
-                    input.place(), input.capturedAt(), now);
+                    withCity(input.place()), input.capturedAt(), now);
             complaints.insert(complaint);
             outbox.add(new DomainEvent.DraftRequested(complaint.id(), Optional.empty()));
             auditor.byCaller(caller, "complaint.created", "complaint", complaint.id(), Map.of(),
@@ -119,5 +122,11 @@ public final class CreateComplaint {
             metrics.count("saksham.complaint.quota_exceeded");
             throw DomainException.of(ErrorCode.QUOTA_EXCEEDED, "Monthly complaint limit reached");
         }
+    }
+
+    /** The app's city if it sent one; otherwise the configured city containing the GPS point. */
+    private Place withCity(Place place) {
+        if (place.city().isPresent()) return place;
+        return new Place(place.point(), place.ward(), cities.locate(place.point()), place.address());
     }
 }

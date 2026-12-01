@@ -48,6 +48,26 @@ public final class Settings {
         }
     }
 
+    /**
+     * Cities Saksham routes by rules, with approximate bounds, so a report sent with only a GPS
+     * point (the app doesn't reverse-geocode) still gets its city and rules-first routing.
+     */
+    public record Cities(java.util.List<City> cities) {
+        public record City(String name, double south, double north, double west, double east) {
+            boolean contains(in.sakshambharat.domain.shared.GeoPoint p) {
+                return p.lat() >= south && p.lat() <= north && p.lng() >= west && p.lng() <= east;
+            }
+        }
+
+        public Cities {
+            cities = java.util.List.copyOf(cities);
+        }
+
+        public java.util.Optional<String> locate(in.sakshambharat.domain.shared.GeoPoint point) {
+            return cities.stream().filter(c -> c.contains(point)).map(City::name).findFirst();
+        }
+    }
+
     public record Quotas(Map<Entitlement, Integer> monthlyComplaints) {
         public Quotas {
             monthlyComplaints = Map.copyOf(monthlyComplaints);

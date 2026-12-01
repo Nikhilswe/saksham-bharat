@@ -18,6 +18,11 @@ jest.mock(
 );
 
 jest.mock('react-native-haptic-feedback', () => ({ trigger: jest.fn() }));
+// Native module; tests that need a fix stub getCurrentPosition themselves.
+jest.mock('@react-native-community/geolocation', () => ({
+  getCurrentPosition: jest.fn(),
+  setRNConfiguration: jest.fn(),
+}));
 
 jest.mock('@react-native-community/blur', () => {
   const { View } = jest.requireActual<typeof ReactNative>('react-native');

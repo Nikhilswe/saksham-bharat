@@ -7,6 +7,8 @@ interface RecordBack {
   currentMetering: number;
 }
 
+const MIME_TYPES = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'];
+
 export function createSound() {
   let media: MediaRecorder | null = null;
   let stream: MediaStream | null = null;
@@ -19,7 +21,8 @@ export function createSound() {
   let resumedAt = 0;
   const chunks: Blob[] = [];
 
-  const position = () => elapsed + (media?.state === 'recording' ? Date.now() - resumedAt : 0);
+  const position = () =>
+    elapsed + (media?.state === 'recording' ? Date.now() - resumedAt : 0);
   const meter = () => {
     if (!analyser) return -160;
     const data = new Float32Array(analyser.fftSize);
@@ -30,7 +33,9 @@ export function createSound() {
   const cleanup = () => {
     if (tick) clearInterval(tick);
     tick = null;
-    stream?.getTracks().forEach(t => t.stop());
+    stream?.getTracks().forEach(t => {
+      t.stop();
+    });
     void context?.close();
     stream = null;
     context = null;
@@ -48,34 +53,41 @@ export function createSound() {
       listener = null;
     },
     async startRecorder() {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true } });
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { channelCount: 1, echoCancellation: true },
+      });
       context = new AudioContext();
       analyser = context.createAnalyser();
       analyser.fftSize = 1024;
       context.createMediaStreamSource(stream).connect(analyser);
-      const mimeType = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported(t));
-      media = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      const mimeType = MIME_TYPES.find(t => MediaRecorder.isTypeSupported(t));
+      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      media = recorder;
       chunks.length = 0;
-      media.ondataavailable = e => e.data.size && chunks.push(e.data);
-      media.start(1000);
+      recorder.ondataavailable = e => {
+        if (e.data.size) chunks.push(e.data);
+      };
+      recorder.start(1000);
       elapsed = 0;
       resumedAt = Date.now();
-      tick = setInterval(() => listener?.({ currentPosition: position(), currentMetering: meter() }), intervalMs);
+      tick = setInterval(() => {
+        listener?.({ currentPosition: position(), currentMetering: meter() });
+      }, intervalMs);
       return 'recording';
     },
-    async pauseRecorder() {
+    pauseRecorder() {
       if (media?.state === 'recording') {
         elapsed += Date.now() - resumedAt;
         media.pause();
       }
-      return 'paused';
+      return Promise.resolve('paused');
     },
-    async resumeRecorder() {
+    resumeRecorder() {
       if (media?.state === 'paused') {
         resumedAt = Date.now();
         media.resume();
       }
-      return 'recording';
+      return Promise.resolve('recording');
     },
     async stopRecorder(): Promise<string> {
       const recorder = media;
@@ -83,7 +95,11 @@ export function createSound() {
         cleanup();
         return '';
       }
-      const done = new Promise<void>(resolve => (recorder.onstop = () => resolve()));
+      const done = new Promise<void>(resolve => {
+        recorder.onstop = () => {
+          resolve();
+        };
+      });
       if (recorder.state === 'recording') elapsed += Date.now() - resumedAt;
       recorder.stop();
       await done;

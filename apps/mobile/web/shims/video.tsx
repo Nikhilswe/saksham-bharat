@@ -13,7 +13,16 @@ interface Props {
   testID?: string;
 }
 
-export default function Video({ source, style, paused = true, muted, repeat, controls = true, resizeMode = 'contain', testID }: Props) {
+export default function Video({
+  source,
+  style,
+  paused = true,
+  muted,
+  repeat,
+  controls = true,
+  resizeMode = 'contain',
+  testID,
+}: Props) {
   return (
     <View style={style} testID={testID}>
       {createElement('video', {
@@ -23,7 +32,12 @@ export default function Video({ source, style, paused = true, muted, repeat, con
         loop: repeat,
         controls,
         playsInline: true,
-        style: { width: '100%', height: '100%', objectFit: resizeMode === 'stretch' ? 'fill' : resizeMode, background: '#000' },
+        style: {
+          width: '100%',
+          height: '100%',
+          objectFit: resizeMode === 'stretch' ? 'fill' : resizeMode,
+          background: '#000',
+        },
       })}
     </View>
   );

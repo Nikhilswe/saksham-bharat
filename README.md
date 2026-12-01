@@ -77,7 +77,7 @@ Stop with `docker compose down` (add `-v` to delete the data too).
 | Path                 | What                                                                                                                 |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `apps/mobile`        | React Native app (iOS + Android): TanStack Query, react-hook-form + zod, i18n (English, Hindi; 23 languages planned) |
-| `apps/web`           | Web app (React + Vite), served by nginx on :3000 in Docker Compose                                                   |
+| `apps/mobile/web`    | The same app on the web (React Native for Web), served by nginx on :3000 in Docker Compose                           |
 | `packages/contracts` | The API contract shared by app, web and backend: zod schemas → generated OpenAPI                                     |
 | `backend/`           | Java 21: Guice, Javalin on virtual threads, JDBI + Flyway on Postgres, Micrometer                                    |
 | `backend/infra`      | AWS CDK (Java): ECS Fargate, RDS/Aurora, S3, SQS, CloudFront, Cognito, alarms, dashboard; checked with cdk-nag       |
@@ -107,7 +107,7 @@ pnpm android                 # dev flavor on emulator/device
 pnpm ios                     # dev flavor on simulator
 ```
 
-**Web app:** `cd apps/web && pnpm dev` (proxies the API at http://localhost:8088).
+**Web app:** `cd apps/mobile && pnpm web` (the mobile app in the browser; proxies the API at http://localhost:3000).
 
 ## Scripts (run in `apps/mobile`)
 

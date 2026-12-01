@@ -66,3 +66,17 @@ describe('video capture model', () => {
     expect(videoMime('/tmp/a.mp4')).toBe('video/mp4');
   });
 });
+
+describe('toFileUri', () => {
+  it('turns a bare path into a file URI and keeps URIs that have a scheme', () => {
+    expect(toFileUri('/tmp/clip.mp4')).toBe('file:///tmp/clip.mp4');
+    expect(toFileUri('file:///tmp/clip.mp4')).toBe('file:///tmp/clip.mp4');
+    // Web recordings are blob URLs; prefixing them would make the file unreadable.
+    expect(toFileUri('blob:https://example.com/1234')).toBe(
+      'blob:https://example.com/1234',
+    );
+    expect(toFileUri('content://media/external/video/1')).toBe(
+      'content://media/external/video/1',
+    );
+  });
+});

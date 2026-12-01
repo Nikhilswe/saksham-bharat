@@ -70,12 +70,19 @@ export class HttpClient {
   // ---- requests ----------------------------------------------------------------------------
 
   async request<T>(path: string, options: RequestOptions<T> = {}): Promise<T> {
-    const response = await this.send(path, options, await this.accessToken(options.auth ?? true));
+    const response = await this.send(
+      path,
+      options,
+      await this.accessToken(options.auth ?? true),
+    );
     if (response.status === 401 && (options.auth ?? true)) {
       // The access token expired between our check and the server's: refresh once and retry.
       const refreshed = await this.refresh();
       if (!refreshed) throw new AppError('UNAUTHENTICATED');
-      return this.parse(await this.send(path, options, refreshed.accessToken), options.schema);
+      return this.parse(
+        await this.send(path, options, refreshed.accessToken),
+        options.schema,
+      );
     }
     return this.parse(response, options.schema);
   }
@@ -112,8 +119,13 @@ export class HttpClient {
     if (!schema) return undefined as T;
     const parsed = schema.safeParse(json);
     if (!parsed.success) {
-      this.config.logger.error('API response broke the contract', { issues: parsed.error.issues.length });
-      throw new AppError('UNKNOWN', { message: 'Unexpected response from the server', cause: parsed.error });
+      this.config.logger.error('API response broke the contract', {
+        issues: parsed.error.issues.length,
+      });
+      throw new AppError('UNKNOWN', {
+        message: 'Unexpected response from the server',
+        cause: parsed.error,
+      });
     }
     return parsed.data;
   }
@@ -122,7 +134,10 @@ export class HttpClient {
     if (!required) return null;
     const tokens = this.tokens();
     if (!tokens) throw new AppError('UNAUTHENTICATED');
-    if (new Date(tokens.expiresAt).getTime() - REFRESH_MARGIN_MS > this.config.now().getTime()) {
+    if (
+      new Date(tokens.expiresAt).getTime() - REFRESH_MARGIN_MS >
+      this.config.now().getTime()
+    ) {
       return tokens.accessToken;
     }
     return (await this.refresh())?.accessToken ?? null;

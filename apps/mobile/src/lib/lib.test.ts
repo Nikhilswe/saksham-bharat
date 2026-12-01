@@ -18,6 +18,7 @@ import {
 } from './i18n/registry';
 import { en, hi, NAMESPACES } from './i18n/resources';
 import { coarsen, createLogger, redact, REDACTED, type LogRecord } from './logger';
+import { refreshEvery } from './queries';
 
 describe('logger redaction', () => {
   it('masks phones and emails inside strings', () => {
@@ -181,5 +182,15 @@ describe('i18n', () => {
     void i18n.changeLanguage('en');
     expect(i18n.t('time.daysAgo', { count: 2 })).toBe('2 days ago');
     expect(i18n.t('errors:OFFLINE')).toMatch(/offline/);
+  });
+});
+
+describe('refreshEvery', () => {
+  it('polls while the server is drafting or filing, and not once settled', () => {
+    expect(refreshEvery('DRAFTING', true)).toBe(1500);
+    expect(refreshEvery('DRAFTING', false)).toBe(false);
+    expect(refreshEvery('SUBMITTED', false)).toBe(5000);
+    expect(refreshEvery('FILED', true)).toBe(false);
+    expect(refreshEvery(undefined, true)).toBe(false);
   });
 });

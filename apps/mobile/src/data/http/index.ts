@@ -1,6 +1,6 @@
-import Geolocation from '@react-native-community/geolocation';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex } from '@noble/hashes/utils.js';
+import Geolocation from '@react-native-community/geolocation';
 import { ClientAuditEvents } from '@saksham/contracts';
 
 import { AuditQueue, CLIENT_AUDIT_MAX_BATCH, toClientAuditEvent } from '@domain';
@@ -44,7 +44,8 @@ export interface HttpServicesConfig {
 /** Reads a local file (file://, blob: or content URI) as a Blob. */
 async function readFile(uri: string): Promise<Blob> {
   const response = await fetch(uri);
-  if (!response.ok && response.status !== 0) throw new AppError('DEVICE_UNAVAILABLE', { message: 'File unreadable' });
+  if (!response.ok && response.status !== 0)
+    throw new AppError('DEVICE_UNAVAILABLE', { message: 'File unreadable' });
   return response.blob();
 }
 
@@ -63,16 +64,22 @@ const location: LocationService = {
   getCurrentPlace: ({ timeoutMs }) =>
     new Promise((resolve, reject) => {
       Geolocation.getCurrentPosition(
-        pos =>
+        pos => {
           resolve({
             point: {
               lat: pos.coords.latitude,
               lng: pos.coords.longitude,
-              accuracyM: Math.max(1, Math.round(pos.coords.accuracy ?? 50)),
+              accuracyM: Math.max(1, Math.round(pos.coords.accuracy)),
             },
-          }),
-        error =>
-          reject(new AppError(error.code === 1 ? 'PERMISSION_DENIED' : 'TIMEOUT', { message: error.message })),
+          });
+        },
+        error => {
+          reject(
+            new AppError(error.code === 1 ? 'PERMISSION_DENIED' : 'TIMEOUT', {
+              message: error.message,
+            }),
+          );
+        },
         { enableHighAccuracy: true, timeout: timeoutMs, maximumAge: 30_000 },
       );
     }),
@@ -84,7 +91,13 @@ const location: LocationService = {
  */
 const speech: SpeechService = {
   start: () => {
-    const empty = { language: 'en' as const, languageConfidence: 0, original: '', english: '', final: true };
+    const empty = {
+      language: 'en' as const,
+      languageConfidence: 0,
+      original: '',
+      english: '',
+      final: true,
+    };
     return {
       pause: () => undefined,
       resume: () => undefined,
@@ -97,7 +110,13 @@ const speech: SpeechService = {
 /** Every port backed by the real API (DATA_SOURCE=http). No API keys live in the app. */
 export function createHttpServices(config: HttpServicesConfig): Services {
   const { store, clock, ids, logger } = config;
-  const http = new HttpClient({ baseUrl: config.baseUrl, store, logger, newId: () => ids.uuid(), now: () => clock.now() });
+  const http = new HttpClient({
+    baseUrl: config.baseUrl,
+    store,
+    logger,
+    newId: () => ids.uuid(),
+    now: () => clock.now(),
+  });
   const auth = new HttpAuthService(http, store, config.betaOtpCode);
   let actorId: string | null = null;
   void auth.getSession().then(s => {
@@ -106,7 +125,9 @@ export function createHttpServices(config: HttpServicesConfig): Services {
   const sink: AuditSink = {
     send: async events => {
       for (let i = 0; i < events.length; i += CLIENT_AUDIT_MAX_BATCH) {
-        const body = ClientAuditEvents.parse({ events: events.slice(i, i + CLIENT_AUDIT_MAX_BATCH).map(toClientAuditEvent) });
+        const body = ClientAuditEvents.parse({
+          events: events.slice(i, i + CLIENT_AUDIT_MAX_BATCH).map(toClientAuditEvent),
+        });
         await http.request('/v1/audit-events', {
           body,
           ctx: { idempotencyKey: ids.uuid(), correlationId: ids.uuid() },
@@ -138,10 +159,21 @@ export function createHttpServices(config: HttpServicesConfig): Services {
     account: new HttpAccountService(http, store),
     billing: new HttpBillingService(http),
     analytics: {
-      track: event => logger.debug('analytics', { event: event.name, ...event.props }),
-      screen: screen => logger.debug('analytics: screen', { screen }),
+      track: event => {
+        logger.debug('analytics', { event: event.name, ...event.props });
+      },
+      screen: screen => {
+        logger.debug('analytics: screen', { screen });
+      },
     },
-    audit: new AuditQueue({ store, sink, clock, ids, context: config.auditContext, actorId: () => actorId }),
+    audit: new AuditQueue({
+      store,
+      sink,
+      clock,
+      ids,
+      context: config.auditContext,
+      actorId: () => actorId,
+    }),
     clock,
     ids,
   };

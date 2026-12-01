@@ -1,0 +1,8 @@
+{
+  // The web target's entry and shims: the app's config plus browser (DOM) types.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "include": ["index.web.tsx", "env.d.ts", "shims"]
+}

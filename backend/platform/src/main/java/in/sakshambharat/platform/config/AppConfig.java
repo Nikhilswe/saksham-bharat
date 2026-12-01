@@ -87,11 +87,16 @@ public record AppConfig(
         }
     }
 
+    /**
+     * {@code s3PublicEndpoint}: where clients reach S3 when that differs from the backend's own
+     * endpoint (Docker Compose: the browser uses localhost:8333, the backend s3:8333). Upload URLs
+     * are signed for it. Empty in AWS.
+     */
     public record Aws(String region, Optional<URI> s3Endpoint, Optional<URI> sqsEndpoint, Optional<URI> snsEndpoint,
-            boolean s3PathStyle) {
+            boolean s3PathStyle, Optional<URI> s3PublicEndpoint) {
         static Aws bind(Section c) {
             return new Aws(c.getString("region"), uri(c, "endpoints.s3"), uri(c, "endpoints.sqs"),
-                    uri(c, "endpoints.sns"), c.getBoolean("s3PathStyle"));
+                    uri(c, "endpoints.sns"), c.getBoolean("s3PathStyle"), uri(c, "endpoints.s3Public"));
         }
     }
 
@@ -166,15 +171,29 @@ public record AppConfig(
         }
     }
 
-    public record Complaints(Map<Priority, Duration> sla, Duration followUpEvery, int pageSize, int maxPageSize) {
+    /** {@code cities}: approximate bounds used to place a report that arrives without a city. */
+    public record Complaints(Map<Priority, Duration> sla, Duration followUpEvery, int pageSize, int maxPageSize,
+            List<CityBounds> cities) {
+        public record CityBounds(String name, double south, double north, double west, double east) {}
+
         public Complaints {
             sla = Map.copyOf(sla);
+            cities = List.copyOf(cities);
         }
 
         static Complaints bind(Section c) {
             Map<Priority, Duration> sla = new EnumMap<>(Priority.class);
             for (var p : Priority.values()) sla.put(p, c.getDuration("sla." + p.wire()));
-            return new Complaints(sla, c.getDuration("followUpEvery"), c.getInt("pageSize"), c.getInt("maxPageSize"));
+            var cities = c.getConfigList("cities").stream().map(city -> {
+                var b = new CityBounds(city.getString("name"), city.getDouble("south"), city.getDouble("north"),
+                        city.getDouble("west"), city.getDouble("east"));
+                if (b.south() >= b.north() || b.west() >= b.east()) {
+                    throw new IllegalStateException("saksham." + c.key("cities") + ": bad bounds for " + b.name());
+                }
+                return b;
+            }).toList();
+            return new Complaints(sla, c.getDuration("followUpEvery"), c.getInt("pageSize"), c.getInt("maxPageSize"),
+                    cities);
         }
     }
 
@@ -387,6 +406,7 @@ public record AppConfig(
         long getBytes(String name) { return root.getBytes(key(name)); }
         Duration getDuration(String name) { return root.getDuration(key(name)); }
         Config getConfig(String name) { return root.getConfig(key(name)); }
+        List<? extends Config> getConfigList(String name) { return root.getConfigList(key(name)); }
     }
 
     private static Map<ConsentPurpose, String> byPurpose(Section c) {

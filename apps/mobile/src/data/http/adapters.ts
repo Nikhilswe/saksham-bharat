@@ -18,7 +18,6 @@ import {
 import { AppError } from '@lib/errors';
 
 import type { HttpClient } from './client';
-import type { BillingService } from '@domain/billing';
 import type {
   AccountService,
   AuthService,
@@ -32,6 +31,7 @@ import type {
   UploadPartTarget,
   WriteContext,
 } from '@domain';
+import type { BillingService } from '@domain/billing';
 
 const PROFILE_KEY = 'http.profile.v1';
 const TERMINAL = new Set(['CLOSED', 'REJECTED']);
@@ -46,7 +46,7 @@ export class HttpAuthService implements AuthService {
   ) {}
 
   devCode(): string | undefined {
-    return this.betaCode || undefined;
+    return this.betaCode?.length ? this.betaCode : undefined;
   }
 
   requestOtp(phone: string, ctx: WriteContext) {
@@ -58,9 +58,16 @@ export class HttpAuthService implements AuthService {
     });
   }
 
-  async verifyOtp(req: { phone: string; session: string; code: string }, ctx: WriteContext) {
+  async verifyOtp(
+    req: { phone: string; session: string; code: string },
+    ctx: WriteContext,
+  ) {
     const tokens = await this.http.request('/v1/auth/otp/verify', {
-      body: { phone: IndianMobile.parse(req.phone), session: req.session, code: req.code },
+      body: {
+        phone: IndianMobile.parse(req.phone),
+        session: req.session,
+        code: req.code,
+      },
       ctx,
       schema: AuthTokens,
       auth: false,
@@ -98,7 +105,9 @@ export class HttpComplaintRepository implements ComplaintRepository {
     if (query.cursor) params.set('cursor', query.cursor);
     if (query.limit) params.set('limit', String(query.limit));
     const qs = params.toString();
-    const page = await this.http.request(`/v1/complaints${qs ? `?${qs}` : ''}`, { schema: ComplaintPage });
+    const page = await this.http.request(`/v1/complaints${qs ? `?${qs}` : ''}`, {
+      schema: ComplaintPage,
+    });
     const filter = query.filter ?? 'all';
     if (filter === 'all') return page;
     return {
@@ -120,7 +129,12 @@ export class HttpComplaintRepository implements ComplaintRepository {
   }
 
   updateDraft(id: string, req: unknown, ctx: WriteContext) {
-    return this.http.request(`/v1/complaints/${id}/draft`, { method: 'PATCH', body: req, ctx, schema: Complaint });
+    return this.http.request(`/v1/complaints/${id}/draft`, {
+      method: 'PATCH',
+      body: req,
+      ctx,
+      schema: Complaint,
+    });
   }
 
   addDetails(id: string, req: unknown, ctx: WriteContext) {
@@ -148,7 +162,11 @@ export class HttpComplaintRepository implements ComplaintRepository {
   }
 
   private action(id: string, name: string, body: unknown, ctx: WriteContext) {
-    return this.http.request(`/v1/complaints/${id}/${name}`, { body, ctx, schema: Complaint });
+    return this.http.request(`/v1/complaints/${id}/${name}`, {
+      body,
+      ctx,
+      schema: Complaint,
+    });
   }
 }
 
@@ -163,26 +181,36 @@ export class HttpMediaUploader implements MediaUploader {
   ) {}
 
   createUpload(req: unknown, ctx: WriteContext) {
-    return this.http.request('/v1/media/uploads', { body: req, ctx, schema: CreateUploadResponse });
+    return this.http.request('/v1/media/uploads', {
+      body: req,
+      ctx,
+      schema: CreateUploadResponse,
+    });
   }
 
   async uploadPart(file: LocalMedia, part: UploadPartTarget, signal?: AbortSignal) {
     const blob = await this.readFile(file.uri);
     let response: Response;
     try {
-      response = await fetch(part.url, { method: 'PUT', body: blob.slice(part.start, part.end), signal });
+      response = await fetch(part.url, {
+        method: 'PUT',
+        body: blob.slice(part.start, part.end),
+        signal,
+      });
     } catch (cause) {
       throw new AppError(signal?.aborted ? 'CANCELLED' : 'OFFLINE', { cause });
     }
     const etag = response.headers.get('ETag');
     if (!response.ok || !etag) {
-      throw new AppError('UPSTREAM_UNAVAILABLE', { message: `Part ${part.partNumber} upload failed (${response.status})` });
+      throw new AppError('UPSTREAM_UNAVAILABLE', {
+        message: `Part ${part.partNumber} upload failed (${response.status})`,
+      });
     }
     return { etag };
   }
 
-  completeUpload(mediaId: string, req: unknown, ctx: WriteContext) {
-    return this.http.request<void>(`/v1/media/uploads/${mediaId}/complete`, { body: req, ctx });
+  async completeUpload(mediaId: string, req: unknown, ctx: WriteContext): Promise<void> {
+    await this.http.request(`/v1/media/uploads/${mediaId}/complete`, { body: req, ctx });
   }
 }
 
@@ -190,7 +218,12 @@ export class HttpConsentService implements ConsentService {
   constructor(private readonly http: HttpClient) {}
 
   async getNotices() {
-    return (await this.http.request('/v1/consent/notices', { schema: ConsentNoticeList, auth: false })).notices;
+    return (
+      await this.http.request('/v1/consent/notices', {
+        schema: ConsentNoticeList,
+        auth: false,
+      })
+    ).notices;
   }
 
   /** Signed out, there are no records yet (the gate asks before sign-in, as with the mock). */
@@ -200,7 +233,9 @@ export class HttpConsentService implements ConsentService {
   }
 
   async record(req: unknown, ctx: WriteContext) {
-    return (await this.http.request('/v1/me/consents', { body: req, ctx, schema: ConsentState })).records;
+    return (
+      await this.http.request('/v1/me/consents', { body: req, ctx, schema: ConsentState })
+    ).records;
   }
 }
 
@@ -215,17 +250,27 @@ export class HttpAccountService implements AccountService {
   }
 
   async updateProfile(req: unknown, ctx: WriteContext) {
-    const profile = await this.http.request('/v1/me', { method: 'PATCH', body: req, ctx, schema: Profile });
+    const profile = await this.http.request('/v1/me', {
+      method: 'PATCH',
+      body: req,
+      ctx,
+      schema: Profile,
+    });
     this.store.setString(PROFILE_KEY, JSON.stringify(profile));
     return profile;
   }
 
   requestData(kind: DataRequest['kind'], ctx: WriteContext) {
-    return this.http.request('/v1/me/data-requests', { body: { kind }, ctx, schema: DataRequest });
+    return this.http.request('/v1/me/data-requests', {
+      body: { kind },
+      ctx,
+      schema: DataRequest,
+    });
   }
 
   async listDataRequests() {
-    return (await this.http.request('/v1/me/data-requests', { schema: DataRequestList })).items;
+    return (await this.http.request('/v1/me/data-requests', { schema: DataRequestList }))
+      .items;
   }
 }
 
@@ -237,7 +282,11 @@ export class HttpBillingService implements BillingService {
   }
 
   checkout(req: unknown, ctx: WriteContext) {
-    return this.http.request('/v1/billing/checkout', { body: req, ctx, schema: CheckoutResult });
+    return this.http.request('/v1/billing/checkout', {
+      body: req,
+      ctx,
+      schema: CheckoutResult,
+    });
   }
 }
 

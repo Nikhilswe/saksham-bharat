@@ -136,10 +136,25 @@ export class MockRuntime implements MockControls {
  * Remembers the result of each write by idempotency key, so a retried request returns
  * the first result instead of acting twice (what the backend must do too).
  */
+/**
+ * Mirrors the API's Idempotency-Key rule: a retry with the same key replays the first result, and
+ * reusing a key for a *different* operation is a CONFLICT. Keys are passed as `<operation>:<key>`.
+ */
 export class IdempotencyCache {
   private readonly results = new Map<string, unknown>();
+  private readonly operationOf = new Map<string, string>();
 
   async run<T>(key: string, fn: () => Promise<T>): Promise<T> {
+    const split = key.lastIndexOf(':');
+    const operation = key.slice(0, split);
+    const raw = key.slice(split + 1);
+    const owner = this.operationOf.get(raw);
+    if (owner !== undefined && owner !== operation) {
+      throw new AppError('CONFLICT', {
+        message: 'Idempotency-Key was already used for a different request',
+      });
+    }
+    this.operationOf.set(raw, operation);
     if (this.results.has(key)) return this.results.get(key) as T;
     const result = await fn();
     this.results.set(key, result);

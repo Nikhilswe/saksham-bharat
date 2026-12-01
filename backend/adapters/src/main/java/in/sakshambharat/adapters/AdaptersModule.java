@@ -124,6 +124,12 @@ public final class AdaptersModule extends AbstractModule {
     }
 
     @Provides @Singleton
+    Settings.Cities cities() {
+        return new Settings.Cities(config.complaints().cities().stream()
+                .map(c -> new Settings.Cities.City(c.name(), c.south(), c.north(), c.west(), c.east())).toList());
+    }
+
+    @Provides @Singleton
     Settings.Quotas quotas() {
         return new Settings.Quotas(config.billing().quotas());
     }

@@ -107,6 +107,8 @@ public final class TestWorld implements AutoCloseable {
                     Duration.ofDays(3), Priority.URGENT, Duration.ofDays(1)), Duration.ofDays(2), 20, 50);
     public final Settings.Media mediaSettings =
             new Settings.Media(5, Duration.ofMinutes(15), Duration.ofDays(90), Duration.ofDays(7));
+    public final Settings.Cities cities = new Settings.Cities(java.util.List.of(
+            new Settings.Cities.City("delhi", 28.40, 28.89, 76.83, 77.35)));
     public final Settings.Quotas quotas = new Settings.Quotas(Map.of(Entitlement.FREE, 3, Entitlement.PLUS, 50,
             Entitlement.SOCIETY, 500, Entitlement.BUSINESS, 2000));
     public final Settings.Ai aiSettings = new Settings.Ai("draft.v1", 0.6, 4);
@@ -129,7 +131,7 @@ public final class TestWorld implements AutoCloseable {
             new ProcessDataRequests(consentRepo, users, complaints, exports, purgeMedia, tx, auditor, clock);
     public final Uploads uploads = new Uploads(media, storage, consents, mediaSettings, clock);
     public final CreateComplaint createComplaint = new CreateComplaint(complaints, media, billing, consents, outbox, tx,
-            auditor, quotas, metrics, clock, this::nextId);
+            auditor, quotas, cities, metrics, clock, this::nextId);
     public final ReadComplaints readComplaints = new ReadComplaints(store, complaints, complaintSettings);
     public final CitizenActions actions = new CitizenActions(store, departmentRepo, media, auditor, metrics, clock);
     public final Departments departments = new Departments(departmentRepo);

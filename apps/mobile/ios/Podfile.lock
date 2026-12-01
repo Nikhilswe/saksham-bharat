@@ -1498,6 +1498,29 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
+  - react-native-geolocation (3.4.0):
+    - hermes-engine
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
   - react-native-get-random-values (2.1.0):
     - hermes-engine
     - RCTRequired
@@ -2601,6 +2624,7 @@ DEPENDENCIES:
   - React-mutationobservernativemodule (from `../../../node_modules/react-native/ReactCommon/react/nativemodule/mutationobserver`)
   - "react-native-blur (from `../../../node_modules/@react-native-community/blur`)"
   - react-native-config (from `../../../node_modules/react-native-config`)
+  - "react-native-geolocation (from `../../../node_modules/@react-native-community/geolocation`)"
   - react-native-get-random-values (from `../../../node_modules/react-native-get-random-values`)
   - react-native-image-picker (from `../../../node_modules/react-native-image-picker`)
   - react-native-keyboard-controller (from `../../../node_modules/react-native-keyboard-controller`)
@@ -2768,6 +2792,8 @@ EXTERNAL SOURCES:
     :path: "../../../node_modules/@react-native-community/blur"
   react-native-config:
     :path: "../../../node_modules/react-native-config"
+  react-native-geolocation:
+    :path: "../../../node_modules/@react-native-community/geolocation"
   react-native-get-random-values:
     :path: "../../../node_modules/react-native-get-random-values"
   react-native-image-picker:
@@ -2932,6 +2958,7 @@ SPEC CHECKSUMS:
   React-mutationobservernativemodule: b97a67c29f724d18a92379e7390f24350acb433a
   react-native-blur: 254822bc4914840053487e453703186c5930bf2c
   react-native-config: 9ed4219cdbe9f3fe862bb9d11cbf75422c0c545d
+  react-native-geolocation: 97727dea8bb527b85702d5cd4c5e731224bf8f09
   react-native-get-random-values: 625b34d7f8a66d85c594071603f748d756bd90da
   react-native-image-picker: dc809b800c612d43b6508095cca505c32cf9d3c8
   react-native-keyboard-controller: f4c33f83521c47c3f1d5857218462fd31c995518

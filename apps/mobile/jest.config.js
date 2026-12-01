@@ -24,7 +24,7 @@ module.exports = {
   resolver: 'react-native-reanimated/jest/resolver',
   // RN libraries ship untranspiled ESM; transform react-native, react-native-* and @react-native*.
   transformIgnorePatterns: [
-    'node_modules/(?!((jest-)?react-native(-[a-z-]+)?|@react-native(-community)?|@react-navigation|@shopify/flash-list|nitro-core|uuid)/)',
+    'node_modules/(?!((jest-)?react-native(-[a-z-]+)?|@react-native(-community)?|@react-navigation|@shopify/flash-list|nitro-core|uuid|@noble/hashes)/)',
   ],
   testMatch: ['<rootDir>/src/**/*.test.{ts,tsx}'],
   collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/*.d.ts', '!src/**/index.ts'],

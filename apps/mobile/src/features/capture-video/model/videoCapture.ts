@@ -66,8 +66,9 @@ export function recordingProgress(elapsedMs: number): number {
 }
 
 /** VisionCamera reports a filesystem path; React Native wants a `file://` URI. */
+/** A bare path becomes a file:// URI; anything that already has a scheme (file:, blob:, content:) is kept. */
 export function toFileUri(path: string): string {
-  return path.startsWith('file://') ? path : `file://${path}`;
+  return /^[a-z][a-z0-9+.-]*:/i.test(path) ? path : `file://${path}`;
 }
 
 export function videoMime(path: string): 'video/mp4' | 'video/quicktime' {

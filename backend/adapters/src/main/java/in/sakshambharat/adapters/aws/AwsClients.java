@@ -35,7 +35,8 @@ public final class AwsClients {
     public S3Presigner s3Presigner() {
         var builder = S3Presigner.builder().region(Region.of(config.region())).credentialsProvider(credentials())
                 .serviceConfiguration(S3Configuration.builder().pathStyleAccessEnabled(config.s3PathStyle()).build());
-        config.s3Endpoint().ifPresent(builder::endpointOverride);
+        // Upload URLs are used by the app, so they're signed for the address the app can reach.
+        config.s3PublicEndpoint().or(config::s3Endpoint).ifPresent(builder::endpointOverride);
         return builder.build();
     }
 

@@ -104,10 +104,12 @@ export async function uploadMedia(
     confirmed += range.end - range.start;
     options.onBytes?.(confirmed);
   }
+  // A separate write: its own Idempotency-Key (the API rejects one key reused for a different
+  // request), the same correlation ID so both calls trace as one action.
   await deps.uploader.completeUpload(
     file.mediaId,
     { uploadId: created.uploadId, parts: etags },
-    ctx,
+    newWriteContext(deps.ids, ctx.correlationId),
   );
   return file.mediaId;
 }
