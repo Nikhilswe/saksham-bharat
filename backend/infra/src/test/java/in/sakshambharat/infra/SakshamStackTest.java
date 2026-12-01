@@ -163,10 +163,12 @@ class SakshamStackTest {
     void operatorValuesComeFromTheAppSecretAndTesterSignInIsBetaOnly() {
         var beta = Template.fromStack(synth(deployment("beta", Map.of()))).toJSON().toString();
         assertThat(beta).contains("saksham/beta/app").contains("LOCAL_OTP_CODE").contains("LOCAL_TOKEN_SECRET")
-                .contains("TESTER_PHONES").doesNotContain("SARVAM_API_KEY");
-        var withSarvam = Template.fromStack(synth(deployment("beta",
-                Map.of("beta.app.ai.speechVoice", "sarvam,transcribe")))).toJSON().toString();
-        assertThat(withSarvam).contains("SARVAM_API_KEY");
+                .contains("TESTER_PHONES").contains("SARVAM_API_KEY");
+        // The Sarvam key is wired in only while a Sarvam provider is configured.
+        var withoutSarvam = Template.fromStack(synth(deployment("beta", Map.of(
+                "beta.app.ai.speechVideo", "transcribe,none", "beta.app.ai.speechVoice", "transcribe,none",
+                "beta.app.ai.translation", "amazon")))).toJSON().toString();
+        assertThat(withoutSarvam).doesNotContain("SARVAM_API_KEY");
         assertThatThrownBy(() -> deployment("prod", Map.of("prod.app.auth.provider", "testers",
                 "prod.app.auth.testerPhones", "+919000000001")))
                 .hasMessageContaining("testers is not allowed in prod");
