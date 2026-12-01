@@ -47,6 +47,8 @@ export function DraftReviewScreen({
   const submit = useSubmitDraft(complaintId);
   const c = complaint.data;
   const drafting = c?.status === 'DRAFTING';
+  // The pipeline rejects a recording with no civic problem in it (or unsafe media).
+  const rejected = c?.status === 'REJECTED' && !c.draft;
   const draft = c?.draft;
 
   const header = (
@@ -117,7 +119,19 @@ export function DraftReviewScreen({
       }
     >
       <MediaPreview complaint={c} />
-      {drafting || !draft ? (
+      {rejected ? (
+        <Section testID="draft-rejected" title={t('review.rejectedTitle')} icon="alert">
+          <Text variant="callout" tone="secondary" accessibilityLiveRegion="polite">
+            {t('review.rejectedMessage')}
+          </Text>
+          <Button
+            label={t('review.rejectedAction')}
+            icon="video"
+            variant="secondary"
+            onPress={onClose}
+          />
+        </Section>
+      ) : drafting || !draft ? (
         <Section testID="draft-drafting" title={t('review.draftingTitle')} icon="sparkle">
           <Text variant="callout" tone="secondary" accessibilityLiveRegion="polite">
             {t('review.draftingMessage')}

@@ -26,7 +26,10 @@
     "submit": "Submit complaint",
     "submitHint": "Files this complaint with {{department}}",
     "saved": "Saved. Your changes are in the draft.",
-    "offline": "Connect to the internet to submit."
+    "offline": "Connect to the internet to submit.",
+    "rejectedTitle": "Saksham couldn't make out the problem",
+    "rejectedMessage": "We couldn't hear or see a civic problem in what you recorded, so no complaint was written. Record again, show the problem clearly and describe it in your own words.",
+    "rejectedAction": "Record again"
   },
   "edit": {
     "title": "Edit draft",
