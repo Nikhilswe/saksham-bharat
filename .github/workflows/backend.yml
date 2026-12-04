@@ -71,7 +71,7 @@ jobs:
       # Unit tests and coverage gates (ADR 0008), then Postgres, S3, SQS and the end-to-end
       # journey in Testcontainers (GitHub's runners have Docker).
       - run: ./gradlew check integrationTest --console=plain
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: backend-test-reports

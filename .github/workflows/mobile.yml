@@ -47,7 +47,7 @@ jobs:
       - run: pnpm format:check
       - name: Unit tests with coverage gate (ADR 0008)
         run: pnpm test:coverage --ci
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: coverage
@@ -76,7 +76,7 @@ jobs:
         working-directory: apps/mobile
       - run: ./gradlew assembleDevDebug --no-daemon
         working-directory: apps/mobile/android
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: app-dev-debug
           path: apps/mobile/android/app/build/outputs/apk/dev/debug/*.apk
